@@ -32,6 +32,8 @@ This tutorial covers loading a CHeart mesh and visualizing it. CHeart is the int
 
  11. In a few moments you should see a rainbow-colored heart mesh on screen.
 
+ [[tut1_5.png]]
+
  12. From the menu select **File -> Take Screenshot**. This will bring up the "Save File" dialog, choose a file name and click Save to produce a screenshot of the current screen.
 
 ## On the Command Line 
