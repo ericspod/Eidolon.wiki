@@ -4,8 +4,7 @@ This tutorial covers loading a CHeart mesh and visualizing it. CHeart is the int
 
  1. In the Eidolon directory there will be libraries and Python source you need as well as the shell script **run.sh**. Use this shell script to start it up, which should look like the following:
 
-
- [[Image(wiki:Docs/Tutorials/Tutorial1:screenshot6.png,600px)]]
+ [[tut1_1.png]]
 
  2. The first step in creating visuals is to load the data. In this case we shall load a nodal lagrange hex mesh stored in CHeart format. The CHeart plugin for the visualizer provides a GUI window for selecting node and element files, and selecting the format the elements have. Select from the menu "Import" -> "Cheart Object" which will bring up the following:
 
