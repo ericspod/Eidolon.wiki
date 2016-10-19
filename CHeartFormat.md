@@ -13,15 +13,15 @@ These files store nodes only.
 They begin with a header of two numbers: how many nodes there are and their dimension (which is usually 3). 
 An example defining the points of the unit cube:
 
-   8 3
-   0.0 0.0 0.0
-   1.0 0.0 0.0
-   0.0 1.0 0.0
-   1.0 1.0 0.0
-   0.0 0.0 1.0
-   1.0 0.0 1.0
-   0.0 1.0 1.0
-   1.0 1.0 1.0
+    8 3
+    0.0 0.0 0.0
+    1.0 0.0 0.0
+    0.0 1.0 0.0
+    1.0 1.0 0.0
+    0.0 0.0 1.0
+    1.0 0.0 1.0
+    0.0 1.0 1.0
+    1.0 1.0 1.0
 
 ### .T Files
 
