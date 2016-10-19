@@ -76,7 +76,7 @@ The CHeart plugin, for example, allows one to load a simple mesh and produce a s
 The first argument loads a mesh based on the given node and topology files and the given geometry+basis specifier. 
 The second loads a field for the previously loaded scene object, the tfile and basis values are optional. 
 The third will produce a simple representation of this mesh of the given type, the refinement level and external-only specifier are optional. 
-For example, to load the [First Tutorial][Tutorial 1] mesh and produce a volume representation of it, this command is used:
+For example, to load the [[Tutorial 1]] mesh and produce a volume representation of it, this command is used:
 
     ./run.sh --cheartload=tutorial/linmesh_FE.X,tutorial/linmesh_FE.T,Hex1NL --cheartrepr=volume
 
