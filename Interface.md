@@ -28,7 +28,7 @@ If any other detached subwindow is closed it can be re-opened again through the 
 [[configbox.png]]
 
 
-== Console ==
+## Console
 
 Eidolon has an included Python console which is capable of interpreting any Python code.
 The console is not visible by default, use the command option **-c** to make it visible on start, or select it from the menu.
@@ -39,7 +39,7 @@ The console provides basic features beyond the expected Python interpret behavio
  * Session history, press up/down to cycle through previous statements
  * Multi-line code pasting
 
-== Mouse Controls == 
+## Mouse Controls 
 
 The camera view in the 3D window is defined in terms of a look-at position in space and a camera positioned some distance away. 
 The camera is always oriented at the look-at position and rotated so that the Z+ axis direction is up (by default). 
@@ -68,7 +68,7 @@ When rotating or zooming the camera is moved in relation to the look-at point, w
     * In the colour bar: place a new colour control point
     * On a colour control point: choose a new colour for that point
 
-== Keyboard Commands ==
+## Keyboard Commands
 
 * Main Window:
   * **Esc** -- Exit the program
@@ -77,3 +77,7 @@ When rotating or zooming the camera is moved in relation to the look-at point, w
 
 * Spectrum Control:
    * **Delete** or **Backspace** -- Deletes selected control point
+   
+* 2D View:
+  * **Left**/**Right** -- Move backwards or forwards through time if main image is time-dependent
+   
