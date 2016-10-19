@@ -2,6 +2,7 @@ Welcome to the Eidolon wiki!
 
 This wiki will contain user interface information, tutorials, and technical information.
 
+ * [[Interface]] -- user interface overview
  * [[Usage]] -- command line usage
 
 ## Tutorials
