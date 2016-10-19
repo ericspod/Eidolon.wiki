@@ -28,10 +28,15 @@ An example defining the points of the unit cube:
 These store indices for each element defining a mesh. 
 The header states the number of nodes used and the number of elements. 
 The indices must always be integer values and are 1-based (though they become 0-based internally in Eidolon). 
-The topology file defining the unit cube using the above nodes will have only on row of values:
+The topology file defining the unit cube using the above nodes will have only one row of values representing a single hexahedron:
 
     8 1
     1 2 3 4 5 6 7 8
+
+A simple format like this raises the problem of specifying the type of elements used.
+In the above example T file the single element has 8 components, and any other elements in this file would have to have 8 as well. 
+This is meant to be a linear hexahedron element using the nodal lagrange basis function, but nothing in the file specifies this.
+Consequently it is up to the user to specify the element type when a mesh is loaded, although Eidolon will attempt to guess when using the graphical user interface.
 
 ### .D/.X Files
 
