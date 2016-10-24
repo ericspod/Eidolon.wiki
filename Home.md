@@ -15,4 +15,8 @@ Eidolon includes a number of tutorial scripts and data in the repository directo
  * [[Tutorial 2]] -- Loading 1D vascular tree
  * [[Tutorial 3]] -- Rendering a vector field as arrow glyphs
  * [[Tutorial 4]] -- Loading a DICOM series and visualizing plane and volume images
+ * [[Tutorial 5]] -- Time-dependent mesh loading
+ * [[Tutorial 6]] -- Slicing volume images
+ * [[Tutorial 7]] -- Isosurface and isoline rendering
+ 
  
