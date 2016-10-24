@@ -5,7 +5,7 @@ This wiki will contain user interface information, tutorials, and technical info
  * [[Usage]] -- command line usage
  * [[Interface]] -- user interface overview
    * [[Material]] -- Material dialog box
-   * [[Spectrum]] -- Specrum widget
+   * [[Spectrum]] -- Spectrum widget
 
 ## Tutorials
 
@@ -14,4 +14,5 @@ Eidolon includes a number of tutorial scripts and data in the repository directo
  * [[Tutorial 1]] -- Loading a simple CHeart mesh and visualize a field
  * [[Tutorial 2]] -- Loading 1D vascular tree
  * [[Tutorial 3]] -- Rendering a vector field as arrow glyphs
+ * [[Tutorial 4]] -- Loading a DICOM series and visualizing plane and volume images
  
