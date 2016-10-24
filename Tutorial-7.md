@@ -15,4 +15,6 @@ This tutorial covers creating isosurfaces and isolines for a mesh with a field.
  This will produce isolines on the surface of the mesh at the same values as the isosurfaces. 
 
  5. For both representation objects, apply the **Rainbow** material to apply a colour to the iso objects.
+ 
+[[tut7.png]]
 
