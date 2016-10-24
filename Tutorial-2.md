@@ -1,18 +1,18 @@
 # Tutorial 2 
 
 This tutorial will walk you through loading a 1D mesh, generating a cylinder representation for it, and other effects.
+This all assumes you've done the first tutorial and are familiar with how to start Eidolon and do a few of the basic things. 
 
-This all assumes you've done the first tutorial and are familiar with how to start Eidolon and do a few things. 
-
- 1. Choose **Import -> CHeart Object** and select the files **1d_FE.X** and **1d_FE.T** from the **tutorial/MeshData** directory, with **line** as the geometry and order **2**. 
+ 1. Choose **Import -> CHeart Object** and select the files **1d_FE.X** and **1d_FE.T** from the **tutorial/MeshData** directory, with **Line** as the geometry and order **2**. 
  This states that we are loading a series of quadratic lines from the files. 
 
- 2. Click on the scene object that was loaded, and choose **Import -> CHeart Field** with the file **1d_rad_avg_FE.D** selected and **1** as the data dimension. 
- This field is used as the per-node radius values for the lines loaded in the data set.
+ 2. Click on the scene object that was loaded, and choose **Import -> CHeart Field**.
+ Click **Add Field Files...** and select the file **1d_rad_avg_FE.D** from the same directory as the mesh. 
+ This field is used as the per-node radius values for the lines loaded in the data set, so leave the **Data Dimensions** value at 1 since there's only one value per node.
 
  3. The first representation we'll create is a cylinder representation of the lines. 
  This involves creating cylinder meshes for each line, defining their radii using the loaded data field. 
- In the **Create Representation** section of the object's property dialog, choose **Cylinders** as the type, **30** as the refinement value, **1d_rad_avg_FE.D** as the data field, and **5** as the radial refinement value, then click **Create**.
+ In the **Create Representation** section of the object's property dialog, choose **Cylinders** as the type, **30** as the refinement value, **1d_rad_avg_FE.D** as the data field, and **5** as the radial refinement (**Rad Refine**) value, then click **Create**.
 
  4. Once the task completes, click **See All**. You should see something like this:
 
