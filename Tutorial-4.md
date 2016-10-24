@@ -11,7 +11,7 @@ This tutorial will cover loading a DICOM directory and visualizing a static seri
 
  4. Click on the loaded object and create a **Timed Image Stack** representation. This should appear like this:
  
- [[tut4_1.png]]
+[[tut4_1.png]]
 
  6. The images will appear in the render window aligned in the correct orientations. 
  Click on the representation to bring up its properties dialog. 
@@ -23,5 +23,9 @@ This tutorial will cover loading a DICOM directory and visualizing a static seri
  Double-click on the current representation to toggle its visibility then create a new one of type **Timed Image Stack Volume**.
  This should appear like this:
  
- [[tut4_2.png]]
+[[tut4_2.png]]
 
+ 9. This is very dark since there's a lot of low-intensity data. 
+ Click on the representation and move the spectrum's colour carets and transparency curves around to get different results, eg.:
+ 
+[[tut4_3.png]]
