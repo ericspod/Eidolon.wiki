@@ -6,6 +6,7 @@ This wiki will contain user interface information, tutorials, and technical info
  * [[Interface]] -- user interface overview
    * [[Material]] -- Material dialog box
    * [[Spectrum]] -- Spectrum widget
+   * [[2DView]] -- 2D View
 
 ## Tutorials
 
