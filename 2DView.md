@@ -1,5 +1,7 @@
 # 2D View
 
+
+
 The basic 2D view is for viewing image data in a flat (isometric) projection with secondary images or mesh data over top. A 2D tab is created through the Visualizer's menu by selecting **Create -> 2D View**. 
 
 Within the window, a **Source** image series must be selected for the view to function, this can be either an image stack or an image volume, either static or time-dependent. If the image is time-dependent, the same timestep as shown in the 3D view will be shown in the 2D. 
@@ -14,7 +16,7 @@ The choice of image stack or image volume as the source affects the view's behav
 
 The images in the 2D view use the same material properties as those in the 3D, so changing their spectra or properties such as filtering will have the same effect in both views. The render order is intended to allow secondary images/meshes to be draw over the source image, however the ordering between secondaries is not defined so adjusting transparency may be necessary to compose these correctly.
 
-== Mouse Controls ==
+### Mouse Controls
  * Drag actions with these **mouse buttons** pressed:
    * **Left** -- Translate view area lett/right or up/down
    * **Right** -- Zoom in/out
