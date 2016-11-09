@@ -43,7 +43,7 @@ In all cases the imported data is stored as NIfTI files in the project directory
 The **Other** category is for loading image and mesh data which is not modified/processed and is copied into the project directory:
 
  * **NIfTI Stack**: Loads an image series and copies the file into the directory.
- * **!MetaImage Stack**: Load an image series and saves it as a NIfTI file into the directory.
+ * **MetaImage Stack**: Load an image series and saves it as a NIfTI file into the directory.
  * **VTK Mesh**: Load a VTK Unstructured Grid or Poly mesh and save it as a CHeart mesh into the directory.
  * **CHeart Static Mesh**: Load a CHeart mesh with only one timestep of data and copy the files into the directory. 
  * If selected, the **Save Meshes as CHeart** causes loaded meshes to be converted to CHeart format in the project, otherwise they are converted to VTK format.
@@ -61,7 +61,8 @@ This drawer provides the functions for aligning a short axis CINE series and rig
 
  Select a template image (or leave as None) and a short axis image from the lists (which will only contain project members). 
 
- The short axis must now be segmented. This is done internally using Eidolon's segmentation module:  
+ The short axis must now be segmented. This is done internally using Eidolon's segmentation module:
+
   1. Click **Create Segmentation Object** which will create the object associated with the short axis image. 
   2. Open this object's segmentation dialog and define contours for the inner and outer surfaces of the left ventricle below the valve planes. Make sure you're the time slider is set to the beginning of the time frame so that you're segmenting the first frame of the short axis.
   3. Click **Save** at regular intervals so your work isn't lost.
