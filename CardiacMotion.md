@@ -5,7 +5,7 @@ This is the general information and user guide for the cardiac image alignment/m
 The interface for the functionality provided by this plugin is accessed through the **Cardiac Motion** project type, previously called the **Image Align** type. 
 By loading image and mesh data into such a project, the interface provides the functionality to align short stack images, rigidly register one image set to another, initiate a motion tracking operation and apply the results to images and meshes, and analyze meshes for certain bio-indicators.
 
-== Creating a Project ==
+## Creating a Project
 
 All the functionality is accessed through a project which will have it's own storage directory on your file system for image data, tracking results, and other data items. 
 A project is created through the menu path **File -> New Project -> Cardiac Motion Project**. 
@@ -95,6 +95,7 @@ This drawer provides access to the motion tracking server and the routine for ap
 * **Motion Tracking** allows a tracking job to be sent to the tracking server with these options:
   * **Tracked Image** is the subject to track
   * **Mask Image** is an option ROI definition which helps the tracking to identify what is moving
+  * **Directory Name** is the name you can provide for the directory created to store the tracking results
   * **Adaptive** is magic so don't touch it
   * **Param File** is a text file of parameters, by leaving this alone one of two default files will be used (''patient1e6'' for tag images and ''patient1e4'' for anything else)
   * **Server Addr** is the ''host:port'' pair defining where the server should be found, for now only a local server can be used and so this should be left unchanged. 
