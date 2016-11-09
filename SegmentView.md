@@ -36,10 +36,22 @@ The UI elements of the **Object** box are as follows:
 
  * **Show Contours**: Check this box to show the contour lines in the 3D view.
  * **Save**: Saves the current contour information to the segmentation object's file. 
+ 
+The **Landmark Points** box is for choose cardiac left ventricle landmarks needed for meshing in the Image Align Project.
+Once an image you wish to place a landmark on is set to be the source, you can place a landmark on the current plane by pressing **Set Plane** and then dragging the point around to place it where you want.
+
+ * **RV Anterior Attachment** should mark where the right ventricle meets the left on the anterior side, this is used to determine orientation around the left ventricle.
+ * **2 Chamber Long Axis Apex** should mark the very bottom of the apex of the left ventricle as seen in the 2 chamber image.
+ * **3 Chamber Long Axis Apex** and **4 Chamber Long Axis Apex** are for the apex as seen in the 3 and 4 chamber views respectively.
 
 ### Segmenting LV from Short Axis (Image Align Project)
 
-An LV segmentation can be used to align the short axis through the **Short Axis Align** dialog. The objective is to segment the first frame of the time-registered image (if a template image is being used) or first frame of the short axis itself (if a template is not used). This segmentation is then used to generate a mask image which the alignment procedure requires. The process to do this is as follows:
+An LV segmentation can be used to align the short axis through the **Short Axis Align** dialog. 
+The objective is to segment the first frame of the time-registered image (if a template image is being used) or first frame of the short axis itself (if a template is not used). 
+This segmentation is then used to generate a mask image which the alignment procedure requires. 
+All segmentation should be done at diastole which should be the first image in short axis series.
+
+The process to do this is as follows:
 
  1. In the **Short Axis Align** dialog, select a template image or leave as None, and select a short axis image.
  2. Generate the time-registered image series if a template is being used
@@ -50,7 +62,9 @@ An LV segmentation can be used to align the short axis through the **Short Axis 
  7. Draw contours around the inner and outer surfaces of the myocardium on this slice and every slice below it so long as an identifiable ring of tissue  and blood pool can be seen. 
  8. The last frame where tissue is visible at all will be the apex or near to it, there will be no pool visible here and so no contours should be drawn here. 
  9. Click **Save** at regular intervals to avoid losing your work.
- 10. Once the segmentation is done, click **Save** again then select the segmentation object in the **Segmentation** field of the **Short Axis Align** dialog, then click **Align Image Stack**.
+ 10. Place the **RV Anterior Attachment** landmark in the correct position using an image near the top of the left ventricle showing the right ventricle attachment clearly.
+ 11. If you have 2/3/4 chamber views, load these, set one to be the source image, place the landmark point at the correct position, and repeat for the others.
+ 12. Once the segmentation is done, click **Save** again then select the segmentation object in the **Segmentation** field of the **Short Axis Align** dialog, then click **Align Image Stack**.
 
 ### Notes 
 

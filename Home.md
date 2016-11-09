@@ -8,6 +8,9 @@ This wiki will contain user interface information, tutorials, and technical info
    * [[Spectrum]] -- Spectrum widget
    * [[2DView]] -- 2D View
    * [[SegmentView]] -- 2D Segmentation View
+   
+ * Project Information
+   * [[CardiacMotion]] -- Cardiac Motion Project info
 
 ## Tutorials
 
