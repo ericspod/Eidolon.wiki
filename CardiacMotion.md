@@ -105,6 +105,8 @@ This drawer provides access to the motion tracking server and the routine for ap
 
  Running jobs are listed below these options when **Check Job Status** is clicked. The list is populated by asking the running server for information, if it isn't running the list will state this. A job can be killed by selecting it in the list and clicking **Kill Job**. The subdirectories for failed or killed jobs will not be deleted. 
 
+* **GPU NReg Motion Tracking** should be the GPU implementation of IRTK's nreg but is not functional right now.
+
 * **Apply Tracking to Object** accepts a static image or a mesh and applies the deformation fields acquired from a tracking operation. This will produce a new CINE series or a time-dependent mesh. The **2D/3D Object** is the input image or mesh, **Source Object** is the image series that was tracked, and **Track Data** is the directory name containing the tracking data one wishes to use. Click **Apply** to create a new image series saved as a NIfTI, or a new time-dependent mesh saved as CHeart data (for now).
 
 ### Analysis 
