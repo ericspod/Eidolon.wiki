@@ -42,4 +42,4 @@ Doing all of that up to step 6 can actually be accomplished on the command line 
 
     ./run.sh --cheartload=tutorial/linmesh_FE.X,tutorial/linmesh_FE.T,Hex1NL --cheartrepr=volume
 
-The commands are explained in [wiki:Docs/Usage].
+The commands are explained in [Usage](https://github.com/ericspod/Eidolon/wiki/Usage).
