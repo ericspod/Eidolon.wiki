@@ -10,7 +10,7 @@ This wiki will contain user interface information, tutorials, and technical info
    * [[SegmentView]] -- 2D Segmentation View
   
  * API -- information on interacting with code and data structures
-   * [![Documentation](https://codedocs.xyz/ericspod/Eidolon.svg)](https://codedocs.xyz/ericspod/Eidolon/) -- Doxygen docs
+   * [Doxygen Docs](https://codedocs.xyz/ericspod/Eidolon/) 
    * [[CHeartFormat]] -- file format used for really basic mesh loading
  
  * Project Information
