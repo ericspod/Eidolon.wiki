@@ -8,7 +8,10 @@ This wiki will contain user interface information, tutorials, and technical info
    * [[Spectrum]] -- Spectrum widget
    * [[2DView]] -- 2D View
    * [[SegmentView]] -- 2D Segmentation View
-   
+  
+ * API -- information on interacting with code and data structures
+   * [[CHeartFormat]] -- file format used for really basic mesh loading
+ 
  * Project Information
 
   Much of the functionality in the framework is defined in projects. A project is created with its own directory where data is stored and the project's configuration is kept. Different projects are defined for specific functionality and will expose the UI elements to expose that functionality.
