@@ -1,5 +1,3 @@
-# 2D View
-
 [[2dview.png]]
 
 The basic 2D view is for viewing image data in a flat (isometric) projection with secondary images or mesh data over top. A 2D tab is created through the Visualizer's menu by selecting **Create -> 2D View**. 
