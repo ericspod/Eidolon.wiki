@@ -158,7 +158,7 @@ The material **Rainbow** can be used in conjunction with the data field to apply
 
 ```python
 rep.applyMaterial('Rainbow',field='trif')
-'''
+```
 
 As a result we get on screen:
 
