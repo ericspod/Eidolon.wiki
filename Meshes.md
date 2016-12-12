@@ -17,14 +17,18 @@ The **StdProps** enumeration lists the names of metadata tags in use by the fram
 For a scene object data set, the nodes matrix is a single column list of points in Cartesian space. 
 This matrix can be constructed manually, for example to define the three vertices of a triangle:
 
-    vecs=Vec3Matrix('vecs',3)
-    vecs[0]=vec3(0,0,0)
-    vecs[1]=vec3(1,0,0)
-    vecs[2]=vec3(0.5,0,1)
+```python
+vecs=Vec3Matrix('vecs',3)
+vecs[0]=vec3(0,0,0)
+vecs[1]=vec3(1,0,0)
+vecs[2]=vec3(0.5,0,1)
+```
 
 An easier way of doing the above is with the helper function **listToMatrix**:
 
-    vecs=listToMatrix([vec3(0,0,0),vec3(1,0,0),vec3(0.5,0,1)],'vecs')
+```python
+vecs=listToMatrix([vec3(0,0,0),vec3(1,0,0),vec3(0.5,0,1)],'vecs')
+```
 
 ### Indices
 
@@ -37,12 +41,16 @@ This information is necessary to know how to interpolate values within the topol
 
 An index set for a single triangle, whose nodes are defined above, can be defined as follows:
 
-    tri=IndexMatrix('tri',ElemType._Tri1NL,1,3)
-    tri[0]=(0,1,2)
+```python
+tri=IndexMatrix('tri',ElemType._Tri1NL,1,3)
+tri[0]=(0,1,2)
+```
 
 This defines a linear triangle topology with a single element whose indices are (0,1,2). Again more simply with the helper function:
 
-    tri=listToMatrix([(0,1,2)],'tri',ElemType._Tri1NL)
+```python
+tri=listToMatrix([(0,1,2)],'tri',ElemType._Tri1NL)
+```
 
 The element type for this index is **Tri1NL**, that is a **linear triangle** geometry type using the **Nodal Lagrange** basis function. 
 Using this type states that each row of `tri` represents the indices in `nodes` (and other matrices) for the control points for one triangle. 
@@ -53,7 +61,9 @@ Some element types have an varying number of control points which require extra 
 
 For `tri` to be recognized as a spatial topology its `isspatial` metadata tag must be set to `True`:
 
-    tri.meta(StdProps._isspatial,'True')
+```python
+tri.meta(StdProps._isspatial,'True')
+```
 
 This tag can also be set to `False` to make it explicit that a matrix is not a spatial topology, if no tag is set `meta()` returns an empty string which should be interpreted as an ambiguity or the equivalent to `False` depending on context. 
 The helper function **isSpatialIndex** checks this criteria. Typically this tag is set by the PyDataSet object when it is constructed. 
@@ -64,7 +74,9 @@ Fields store data values for other objects.
 Each row of a field matrix stores a data element for a spatial node, an element of a topology, or some other object that makes sense in another context. 
 A simple field defining a single real value for each node in the triangle can be created as such using the helper function:
 
-    trif=listToMatrix([1.0,2.0,3.0],'trif')
+```python
+trif=listToMatrix([1.0,2.0,3.0],'trif')
+```
 
 How a field relates to other data, and thus how it can be rendered, is a complex issue stored as metadata tags. 
 A field must be associate with an index matrix defined as its spatial topology, naming it in the `spatial` metadata value. 
@@ -94,18 +106,22 @@ The advantage of a per-node field is that multiple spatial topologies can use th
 
 With these two matrices we can construct the actual scene object and add it to the scene:
 
-    ds=PyDataSet('TriDS',nodes,[tri],[trif])
-    obj=MeshSceneObject('Tri',ds)
-    mgr.addSceneObject(obj)
+```python
+ds=PyDataSet('TriDS',nodes,[tri],[trif])
+obj=MeshSceneObject('Tri',ds)
+mgr.addSceneObject(obj)
+```
 
 This constructs the PyDataSet object with the node and triangle matrices, then constructs the scene object with the data and adds it to the scene. The user can now interact with the object named "Tri". 
 
 A PyDataSet object can also be constructed directly from Python data structures. Internally `listToMatrix` will be used to construct matrices from lists of values or lists of tuples of values. The following is an equivalent way to create `ds`:
 
-    vecs=[vec3(0,0,0),vec3(1,0,0),vec3(0.5,0,1)]
-    tri=('tri',ElemType._Tri1NL,[(0,1,2)])
-    trif=('trif',[(1.0,2.0,3.0)])
-    ds=PyDataSet('TriDS',vecs,[tri],[trif])
+```python
+vecs=[vec3(0,0,0),vec3(1,0,0),vec3(0.5,0,1)]
+tri=('tri',ElemType._Tri1NL,[(0,1,2)])
+trif=('trif',[(1.0,2.0,3.0)])
+ds=PyDataSet('TriDS',vecs,[tri],[trif])
+```
 
 The `tri` value is an example of an index set tuple, giving the name, type, and list of tuple values, but omits the optional boolean value stating whether the index is a spatial topology or not. The `trif` value is an example of the field tuple, giving the name and data but omitting the names of the field's spatial and topology index sets.
 
@@ -133,12 +149,16 @@ If the metadata tags for the input matrices are not set, by default the construc
 
 A simple volume representation of this object can be constructed as such:
 
-    rep=obj.createRepr(ReprType._volume)
-    mgr.addSceneObjectRepr(rep)
+```python
+rep=obj.createRepr(ReprType._volume)
+mgr.addSceneObjectRepr(rep)
+```
 
 The material **Rainbow** can be used in conjunction with the data field to apply a coloration to this triangle:
 
-    rep.applyMaterial('Rainbow',field='trif')
+```python
+rep.applyMaterial('Rainbow',field='trif')
+'''
 
 As a result we get on screen:
 
@@ -148,38 +168,42 @@ As a result we get on screen:
 
 A mesh may be defined by multiple spatial topologies. This implies multiple index matrices refer to positions in one large node matrix. This implies certain problems for topology fields since they need to be associated with one spatial topology but also might need a separate field topology whose indices start from 0. Consider the following mesh:
 
-    trinodes=[vec3(0,0,0),vec3(1,0,0),vec3(0.5,0,1),]
-    triinds=[(0,1,2)]
-    trifield=[1,2,3]
-    
-    quadnodes=[vec3(1.1,0,0),vec3(2.1,0,0),vec3(1.1,0,1),vec3(2.1,0,1)]
-    quadinds=[(4,5,6,7)]
-    quadfield=[1,2,3,4]
-    
-    nodes=trinodes+quadnodes
-    
-    inds=[('tris',ElemType._Tri1NL,triinds),('quads',ElemType._Quad1NL,quadinds)]
-    fields=[('trif',trifield,'tris'),('quadf',quadfield,'quads')]
-    ds=PyDataSet('MeshTest',nodes,inds,fields)
+```python
+trinodes=[vec3(0,0,0),vec3(1,0,0),vec3(0.5,0,1),]
+triinds=[(0,1,2)]
+trifield=[1,2,3]
+
+quadnodes=[vec3(1.1,0,0),vec3(2.1,0,0),vec3(1.1,0,1),vec3(2.1,0,1)]
+quadinds=[(4,5,6,7)]
+quadfield=[1,2,3,4]
+
+nodes=trinodes+quadnodes
+
+inds=[('tris',ElemType._Tri1NL,triinds),('quads',ElemType._Quad1NL,quadinds)]
+fields=[('trif',trifield,'tris'),('quadf',quadfield,'quads')]
+ds=PyDataSet('MeshTest',nodes,inds,fields)
+```
 
 This defines one triangle next to one quad. 
 Each field is associated with the correct spatial topology, however neither has their own topology so the spatial topology is used instead. 
 This is fine for `trifield` since `triinds` indexes values from 0 to 2, however `quadinds` indexes values from 4 to 7, which are the correct indices in `nodes` but are not correct indices for `quadfield`. 
 To solve the problem, `quadfield` must have its own topology with the same shape as `quadinds` but indexing from 0:
 
-    trinodes=[vec3(0,0,0),vec3(1,0,0),vec3(0.5,0,1),]
-    triinds=[(0,1,2)]
-    trifield=[1,2,3]
-    
-    quadnodes=[vec3(1.1,0,0),vec3(2.1,0,0),vec3(1.1,0,1),vec3(2.1,0,1)]
-    quadinds=[(4,5,6,7)]
-    quadfield=[1,2,3,4]
-    quadfieldtopo=[(0,1,2,3)]
-    
-    nodes=trinodes+quadnodes
-    
-    inds=[('tris',ElemType._Tri1NL,triinds),('quads',ElemType._Quad1NL,quadinds),('quadft',ElemType._Quad1NL,quadfieldtopo,False)]
-    fields=[('trif',trifield,'tris'),('quadf',quadfield,'quads','quadft')]
-    ds=PyDataSet('MeshTest',nodes,inds,fields)
+```python
+trinodes=[vec3(0,0,0),vec3(1,0,0),vec3(0.5,0,1),]
+triinds=[(0,1,2)]
+trifield=[1,2,3]
+
+quadnodes=[vec3(1.1,0,0),vec3(2.1,0,0),vec3(1.1,0,1),vec3(2.1,0,1)]
+quadinds=[(4,5,6,7)]
+quadfield=[1,2,3,4]
+quadfieldtopo=[(0,1,2,3)]
+
+nodes=trinodes+quadnodes
+
+inds=[('tris',ElemType._Tri1NL,triinds),('quads',ElemType._Quad1NL,quadinds),('quadft',ElemType._Quad1NL,quadfieldtopo,False)]
+fields=[('trif',trifield,'tris'),('quadf',quadfield,'quads','quadft')]
+ds=PyDataSet('MeshTest',nodes,inds,fields)
+```
 
 Note the added index matrix `quadft` which is explicitly stated to not be a spatial topology, the field `quadf` is defined with `quads` as its spatial topology and `quadft` as its field topology.
