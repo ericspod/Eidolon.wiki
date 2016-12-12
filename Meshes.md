@@ -142,7 +142,7 @@ The material **Rainbow** can be used in conjunction with the data field to apply
 
 As a result we get on screen:
 
-[[Image(tri.png,width=400)]]
+[[tri.png]]
 
 ### Multiple Topologies and Complexity
 
