@@ -1,7 +1,4 @@
-# Material Pane
-
 [[materialpane.png]]
-
 
 The material pane is used to configure named materials which can be applied to representation objects. 
 A material controls how a mesh or image representation is rendered in the 3D and 2D views, primarily what colours are used to represent it and how lights affect it. 
