@@ -2,10 +2,48 @@ This pages discusses 3D transforms and their definition in Eidolon. Transforms a
 
 In regards to Eidolon and visualizing the sort of data it is defined for, a transform represents a map from one coordinate space to another. Apply a transform to a point will move it from one position in 3D space to another, applying the inverse of the transform will have the opposite effect. Affine transforms are those which transform space uniformly, that is any point anywhere in space will be transformed in the same manner relative to the origin. Transforms can be multiplied together to produce another, however it is important to note that the product of affine transforms is not always affine itself.
 
-The affine transforms to consider are translation (moving points linearly in space), rotation (rotating points around the origin by a certain angle around a certain axis), and scale (multiple all points by values). These can be represented as 4x4 matrices:
+The affine transforms to consider are translation (moving points linearly in space), rotation (rotating points around the origin by a certain angle in a certain axis), and scale (multiple all points by values). These can be represented as 4x4 matrices:
 
- * Translation:
-    [1 0 0 x]
-    [0 1 0 y]
-    [0 0 1 z]
-    [0 0 0 1]
+ * `T(tx,ty,tz)`: Translation by vector `(tx,ty,tz)`:
+```
+[1 0 0 tx]
+[0 1 0 ty]
+[0 0 1 tz]
+[0 0 0  1]
+```
+ * `S(sx,sy,sz)`: Scale by vector `(sx,sy,sz)`:
+```
+[sx 0 0 0]
+[0 sy 0 0]
+[0 0 sz 0]
+[0 0 0  1]
+```
+* `Rx(t)`: Rotation X by angle `t`:
+```
+[1     0      0 0]
+[0 cos t -sin t 0]
+[0 sin t  cos t 0]
+[0     0     0  1]
+```
+* `Ry(p)`: Rotation y by angle `p`:
+```
+[cos p  0 sin p 0]
+[0      1     0 0]
+[-sin p 0 cos p 0]
+[0      0     0 1]
+```
+* `Rz(r)`: Rotation z by angle `r`:
+```
+[cos r -sin r 0 0]
+[sin r  cos r 0 0]
+[    0      0 1 0]
+[    0      0 0 1]
+```
+
+Since transform values for an image or mesh are usually defined to move the object in space without deforming its shape in any bizarre way, the expected transform given translation, scale, and rotational values would be
+``` T(tx,ty,tz)*Rx(t)*Rz(r)*Ry(p)*S(sx,sy,sz) ```.
+
+This will scale the object first, rotate it, then translate it. Other orderings are possible but will have the effect of warping the object in a non-physiological way. This transform is also affine. 
+
+Given this definition of the expected transform, we can specify such objects with the input values only:
+```(tx,ty,tz,cx,cy,cz,t,p,r) ```. 
