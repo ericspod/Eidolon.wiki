@@ -18,21 +18,21 @@ The affine transforms to consider are translation (moving points linearly in spa
 [0 0 sz 0]
 [0 0 0  1]
 ```
-* `Rx(p)`: Rotation X by angle `p`:
+* `Rx(p)`: Rotation along X axis (pitch) by angle `p`:
 ```
 [1     0      0 0]
 [0 cos p -sin p 0]
 [0 sin p  cos p 0]
 [0     0     0  1]
 ```
-* `Ry(r)`: Rotation y by angle `r`:
+* `Ry(r)`: Rotation along Y axis (roll) by angle `r`:
 ```
 [cos r  0 sin r 0]
 [0      1     0 0]
 [-sin r 0 cos r 0]
 [0      0     0 1]
 ```
-* `Rz(y)`: Rotation z by angle `y`:
+* `Rz(y)`: Rotation along Z axis (yaw) by angle `y`:
 ```
 [cos y -sin y 0 0]
 [sin y  cos y 0 0]
