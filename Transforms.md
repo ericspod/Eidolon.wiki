@@ -18,30 +18,30 @@ The affine transforms to consider are translation (moving points linearly in spa
 [0 0 sz 0]
 [0 0 0  1]
 ```
-* `Rx(t)`: Rotation X by angle `t`:
+* `Rx(p)`: Rotation X by angle `p`:
 ```
 [1     0      0 0]
-[0 cos t -sin t 0]
-[0 sin t  cos t 0]
+[0 cos p -sin p 0]
+[0 sin p  cos p 0]
 [0     0     0  1]
 ```
-* `Ry(p)`: Rotation y by angle `p`:
+* `Ry(r)`: Rotation y by angle `r`:
 ```
-[cos p  0 sin p 0]
+[cos r  0 sin r 0]
 [0      1     0 0]
-[-sin p 0 cos p 0]
+[-sin r 0 cos r 0]
 [0      0     0 1]
 ```
-* `Rz(r)`: Rotation z by angle `r`:
+* `Rz(y)`: Rotation z by angle `y`:
 ```
-[cos r -sin r 0 0]
-[sin r  cos r 0 0]
+[cos y -sin y 0 0]
+[sin y  cos y 0 0]
 [    0      0 1 0]
 [    0      0 0 1]
 ```
 
 Since transform values for an image or mesh are usually defined to move the object in space without deforming its shape in any bizarre way, the expected transform given translation, scale, and rotational values would be
-``` T(tx,ty,tz)*Rx(t)*Rz(r)*Ry(p)*S(sx,sy,sz) ```.
+``` T(tx,ty,tz)*Ry(r)*Rz(y)*Rx(p)*S(sx,sy,sz) ```.
 
 This will scale the object first, rotate it, then translate it. Other orderings are possible but will have the effect of warping the object in a non-physiological way. This transform is also affine. 
 
