@@ -126,7 +126,7 @@ A matrix form of this rotation is defined here, given that ```(cx,cy,cz)``` is t
 [rz -dz cz]
 ```
 
-The transform matrix relating the unit quad to the Dicom image in world coordinates is defined here:
+The transform matrix relating the unit quad to the image's world coordinates is defined here:
 
 ```
 [rx*px*c dx*py*r 0 tx]
@@ -134,5 +134,16 @@ The transform matrix relating the unit quad to the Dicom image in world coordina
 [rz*px*c dz*py*r 0 tz]
 [0       0       0 1 ]
 ```
+
+An alternative matrix can be defined which relates pixel indices to world coordinates is defined as:
+
+```
+[rx*px dx*py 0 tx]
+[ry*px dy*py 0 ty]
+[rz*px dz*py 0 tz]
+[0       0       0 1 ]
+```
+
+Multiplying this matrix by the column vector ```[i j 0 1]```, where ```(i,j)``` is an index in the image's pixel matrix, will result in a world space coordinate corresponding to the center of the pixel at that index.
 
 ## NIfTI
