@@ -46,7 +46,7 @@ Since transform values for an image or mesh are usually defined to move the obje
 This will scale the object first, rotate it, then translate it. Other orderings are possible but will have the effect of warping the object in a non-physiological way. This transform is also affine. 
 
 Given this definition of the expected transform, we can specify such objects with the input values only:
-```(tx,ty,tz,cx,cy,cz,t,p,r) ```. 
+```(tx,ty,tz,cx,cy,cz,y,p,r) ```. 
 Given this definition, the identity transform which represents no change to applied points in space is ```(0,0,0,1,1,1,0,0,0) ```.
 
 Internally in Eidolon transforms are represented by the ```vec3```, ```rotator```, and ```transform``` types. 
@@ -57,8 +57,8 @@ A ```rotator``` is a quaternion representing rotation around a given axis by a g
 These can be specified in a number of ways depending on the constructor, but it suffices for now to state that they represent affine rotation.
 A quaternion can be converted to and from its 3x3 matrix form thus it can be used to represent the three rotation matrices in the above transform definition simultaneously.
 
-A ```transform``` instance represents the above transform definition, accepting as arguments ```(tx,ty,tz,cx,cy,cz,t,p,r) ``` plus a boolean value to indicate if it is an inverse transform or not. 
-An equivalent set of arguments ```(vec3(tx,ty,tz),vec3(cx,cy,cz),rotator(t,p,r)) ``` can also be provided.
+A ```transform``` instance represents the above transform definition, accepting as arguments ```(tx,ty,tz,cx,cy,cz,y,p,r) ``` plus a boolean value to indicate if it is an inverse transform or not. 
+An equivalent set of arguments ```(vec3(tx,ty,tz),vec3(cx,cy,cz),rotator(y,p,r)) ``` can also be provided.
 
 ## Mesh Transforms
 
@@ -91,3 +91,9 @@ Almost all file formats contain the following spatial information necessary to d
 
 Assuming that these four components are specified as expected by Eidolon, the final transform can be defined as ```(tx,ty,tz,px*dx,-py*dy,pz*dz,y,p,r)```.
 It is important to note that the y scale dimension is inverted since the y dimension of image data is interpreted as a down direction, thus a 2D image of dimensions ```(w,h)``` with no translation or rotation and unit size pixels is defined by the quad from ```(0,0,0)``` to ```(w,-h,0)```.
+
+## Dicom
+
+
+
+## NIfTI
