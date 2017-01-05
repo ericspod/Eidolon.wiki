@@ -141,7 +141,7 @@ An alternative matrix can be defined which relates pixel indices to world coordi
 [rx*px dx*py 0 tx]
 [ry*px dy*py 0 ty]
 [rz*px dz*py 0 tz]
-[0       0       0 1 ]
+[0     0     0 1 ]
 ```
 
 Multiplying this matrix by the column vector ```[i j 0 1]```, where ```(i,j)``` is an index in the image's pixel matrix, will result in a world space coordinate corresponding to the center of the pixel at that index.
