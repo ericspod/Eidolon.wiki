@@ -16,14 +16,14 @@ The affine transforms to consider are translation (moving points linearly in spa
 [sx 0 0 0]
 [0 sy 0 0]
 [0 0 sz 0]
-[0 0 0  1]
+[0 0  0 1]
 ```
 * `Rx(p)`: Rotation along X axis (pitch) by angle `p`:
 ```
 [1     0      0 0]
 [0 cos p -sin p 0]
 [0 sin p  cos p 0]
-[0     0     0  1]
+[0     0      0 1]
 ```
 * `Ry(r)`: Rotation along Y axis (roll) by angle `r`:
 ```
@@ -46,7 +46,7 @@ Since transform values for an image or mesh are usually defined to move the obje
 This will scale the object first, rotate it, then translate it. Other orderings are possible but will have the effect of warping the object in a non-physiological way. This transform is also affine. 
 
 Given this definition of the expected transform, we can specify such objects with the input values only:
-```(tx,ty,tz,cx,cy,cz,y,p,r) ```. 
+```(tx,ty,tz,sx,sy,sz,y,p,r) ```. 
 Given this definition, the identity transform which represents no change to applied points in space is ```(0,0,0,1,1,1,0,0,0) ```.
 
 Internally in Eidolon transforms are represented by the ```vec3```, ```rotator```, and ```transform``` types. 
@@ -109,12 +109,23 @@ The following is the list of tags by name needed to define a transform and the d
 The given position can be used directly since the definition matches that in Eidolon.
 Similarly the scale factor is just ```(c*px,-r*py,0)``` since each Dicom file is a 2D image.
 Calculating the orientation is more complex since a quaternion must be calculated representing the rotation of the vectors ```(1,0,0)``` and ```(0,-1,0)``` to match those in the tag. 
-A matrix form of the desired rotation can be defined given that ```(cx,cy,cz)``` is the cross product of ```(rx,ry,rz)``` and ```(-dx,-dy,-dz)```:
+Eidolon's ```rotator``` type defines a constructor for calculating the rotation of an orthogonal pair of vectors to another such pair, thus values from the orientation tag can be used to directly construct the needed object.
+
+A matrix form of this rotation is defined here, given that ```(cx,cy,cz)``` is the cross product of ```(rx,ry,rz)``` and ```(-dx,-dy,-dz)```:
 
 ```
 [rx -dx cx]
 [ry -dy cy]
 [rz -dz cz]
+```
+
+The transform matrix relating the unit quad to the Dicom image in world coordinates is defined here:
+
+```
+[rx*px*c dx*py*r 0 tx]
+[ry*px*c dy*py*r 0 ty]
+[rz*px*c dz*py*r 0 tz]
+[0       0       0 1 ]
 ```
 
 ## NIfTI
