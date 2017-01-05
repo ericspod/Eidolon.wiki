@@ -57,8 +57,8 @@ A ```rotator``` is a quaternion representing rotation around a given axis by a g
 These can be specified in a number of ways depending on the constructor, but it suffices for now to state that they represent affine rotation.
 A quaternion can be converted to and from its 3x3 matrix form thus it can be used to represent the three rotation matrices in the above transform definition simultaneously.
 
-A ```transform``` instance represents the above transform definition, accepting as arguments ```(tx,ty,tz,cx,cy,cz,y,p,r) ``` plus a boolean value to indicate if it is an inverse transform or not. 
-An equivalent set of arguments ```(vec3(tx,ty,tz),vec3(cx,cy,cz),rotator(y,p,r)) ``` can also be provided.
+A ```transform``` instance represents the above transform definition, accepting as arguments ```(tx,ty,tz,sx,sy,sz,y,p,r) ``` plus a boolean value to indicate if it is an inverse transform or not. 
+An equivalent set of arguments ```(vec3(tx,ty,tz),vec3(sx,sy,sz),rotator(y,p,r)) ``` can also be provided.
 
 ## Mesh Transforms
 
@@ -94,6 +94,27 @@ It is important to note that the y scale dimension is inverted since the y dimen
 
 ## Dicom
 
+Images in Dicom format are composed of multiple 2D images, each containing pixel data and all other information in the form of tags.
+The transform information can be derived from these tags and used to define the image quad for each loaded file.
+The following is the list of tags by name needed to define a transform and the data they contain:
 
+ * **ImagePositionPatient** ```(tx,ty,tz)``` -- stores a list of 3 numbers representing the 3-vector in world coordinates where the minimal corner of the image is positioned, default value is ```[0,0,0]```.
+
+ * **ImageOrientationPatient** ```(rx,ry,rz,dx,dy,dz)```-- stores 2 3-vectors defining the column (right) and row (down) directions of the image, default value is ```[1,0,0,0,-1,0]```.
+
+ * **Columns** and **Rows** ```(r,c)``` -- stores single numbers stating how many columns and rows of pixels the image data contains.
+
+ * **PixelSpacing** ```(px,py)```-- a 2-vector defining the width and height of each pixel.
+
+The given position can be used directly since the definition matches that in Eidolon.
+Similarly the scale factor is just ```(c*px,-r*py,0)``` since each Dicom file is a 2D image.
+Calculating the orientation is more complex since a quaternion must be calculated representing the rotation of the vectors ```(1,0,0)``` and ```(0,-1,0)``` to match those in the tag. 
+A matrix form of the desired rotation can be defined given that ```(cx,cy,cz)``` is the cross product of ```(rx,ry,rz)``` and ```(-dx,-dy,-dz)```:
+
+```
+[rx -dx cx]
+[ry -dy cy]
+[rz -dz cz]
+```
 
 ## NIfTI
