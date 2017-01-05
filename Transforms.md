@@ -55,10 +55,16 @@ Adding one vector to another represents translation and multiplying one vector b
 
 A ```rotator``` is a quaternion representing rotation around a given axis by a given angle. 
 These can be specified in a number of ways depending on the constructor, but it suffices for now to state that they represent affine rotation.
-A quaternion can be converted to and from its 3x3 matrix form thus it can be used to represent the three rotation matrices in the above transform definition simultaneously.
+A quaternion can be converted to and from its 4x4 matrix form thus it can be used to represent the three rotation matrices in the above transform definition simultaneously.
 
 A ```transform``` instance represents the above transform definition, accepting as arguments ```(tx,ty,tz,sx,sy,sz,y,p,r) ``` plus a boolean value to indicate if it is an inverse transform or not. 
 An equivalent set of arguments ```(vec3(tx,ty,tz),vec3(sx,sy,sz),rotator(y,p,r)) ``` can also be provided.
+
+The ```transform``` type internally stores the translation, scale, and rotation components separately rather than constructing an internal 4x4 matrix.
+This allows the components to be queried or modified individually, but consequently also means that ```transform``` objects are not strictly composable as matrix transforms are through matrix multiplication.
+Specifically if the scale components are not all ```(1,1,1)``` then composing transforms would introduce skew and therefore would not be affine.
+The ```transform``` type is inherently affine and thus cannot represent skew.
+
 
 ## Mesh Transforms
 
