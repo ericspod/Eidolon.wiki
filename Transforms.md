@@ -71,9 +71,16 @@ Since the above definition for transforms is affine and does not introduce compl
 
 ## Image Transforms
 
-Transforms are used to represent the relationship between an image in space and the reference quad or cube, depending on the image type.
+Transforms are used to represent the relationship between the reference quad or cube and an image in space, depending on the image type.
 A 2D image in space can be conceived of as the reference quad (ie. the quad defined by points ```((0,0,0),(1,0,0),(0,1,0),(1,1,0))```) transformed to the size and position in space as dictated by the loaded data.
 Similarly a 3D image volume is the unit cube (ie. cube with minimum corner ```(0,0,0)``` and maximum corner ```(1,1,1)```) transformed to a size and position in space.
+
+The alternative conceptualization is that the transform maps image xi space to world space coordinates. 
+A xi coordinate is one within the unit quad or cube, that is each component is within the range 0 to 1.
+Xi coordinate space characterizes all images in an uniform coordinate system allowing the same xi value to represent the same region in any image regardless of world coordinate space position.
+Applying the transform for a 2D image to the xi coordinate (0,0) will yield the position in space corresponding to the image's minimal corner, and applying the transform to (1,1) will yield the maximal corner. 
+Similarly for a volume image the xi coordinate (0,0,0) maps to the minimal corner, and (1,1,1) to the maximal.
+
 
 Almost all file formats contain the following spatial information necessary to define this transform:
 
@@ -94,7 +101,7 @@ It is important to note that the y scale dimension is inverted since the y dimen
 
 ## Dicom
 
-Images in Dicom format are composed of multiple 2D images, each containing pixel data and all other information in the form of tags.
+Image series in Dicom format are composed of multiple 2D image files, each containing pixel data for 1 2D image and associated information in the form of tags.
 The transform information can be derived from these tags and used to define the image quad for each loaded file.
 The following is the list of tags by name needed to define a transform and the data they contain:
 
@@ -108,7 +115,7 @@ The following is the list of tags by name needed to define a transform and the d
 
 The given position can be used directly since the definition matches that in Eidolon.
 Similarly the scale factor is just ```(c*px,-r*py,0)``` since each Dicom file is a 2D image.
-Calculating the orientation is more complex since a quaternion must be calculated representing the rotation of the vectors ```(1,0,0)``` and ```(0,-1,0)``` to match those in the tag. 
+Calculating the orientation is more complex since a quaternion must be defined representing the rotation of the vectors ```(1,0,0)``` and ```(0,-1,0)``` to match those in the tag. 
 Eidolon's ```rotator``` type defines a constructor for calculating the rotation of an orthogonal pair of vectors to another such pair, thus values from the orientation tag can be used to directly construct the needed object.
 
 A matrix form of this rotation is defined here, given that ```(cx,cy,cz)``` is the cross product of ```(rx,ry,rz)``` and ```(-dx,-dy,-dz)```:
