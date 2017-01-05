@@ -1,6 +1,6 @@
 This pages discusses 3D transforms and their definition in Eidolon. Transforms are present in image data to define where in space images are placed, whereas meshes are generally defined in world coordinates and so do not need associated transforms. Both image and mesh data can use transforms to define how they may be moved around in space. 
 
-In regards to Eidolon and visualizing the sort of data it is defined for, a transform represents a map from one coordinate space to another. Apply a transform to a point will move it from one position in 3D space to another, applying the inverse of the transform will have the opposite effect. Affine transforms are those which transform space uniformly, that is any point anywhere in space will be transformed in the same manner relative to the origin. Transforms can be multiplied together to produce another, however it is important to note that the product of affine transforms is not always affine itself.
+In regards to Eidolon and visualizing the sort of data it is defined for, a transform represents a map from one coordinate space to another. Applying a transform to a point will move it from one position in 3D space to another, applying the inverse of the transform will have the opposite effect. Affine transforms are those which transform space uniformly, that is any point anywhere in space will be transformed in the same manner relative to the origin. Transforms can be multiplied together to produce another, however it is important to note that the product of affine transforms is not always affine itself.
 
 The affine transforms to consider are translation (moving points linearly in space), rotation (rotating points around the origin by a certain angle in a certain axis), and scale (multiple all points by values). These can be represented as 4x4 matrices:
 
@@ -47,3 +47,47 @@ This will scale the object first, rotate it, then translate it. Other orderings 
 
 Given this definition of the expected transform, we can specify such objects with the input values only:
 ```(tx,ty,tz,cx,cy,cz,t,p,r) ```. 
+Given this definition, the identity transform which represents no change to applied points in space is ```(0,0,0,1,1,1,0,0,0) ```.
+
+Internally in Eidolon transforms are represented by the ```vec3```, ```rotator```, and ```transform``` types. 
+A ```vec3``` object is a vector in 3-space having x, y and z components.
+Adding one vector to another represents translation and multiplying one vector by another represents scaling, thus instances of ```vec3``` are applied in various places as these operations.
+
+A ```rotator``` is a quaternion representing rotation around a given axis by a given angle. 
+These can be specified in a number of ways depending on the constructor, but it suffices for now to state that they represent affine rotation.
+A quaternion can be converted to and from its 3x3 matrix form thus it can be used to represent the three rotation matrices in the above transform definition simultaneously.
+
+A ```transform``` instance represents the above transform definition, accepting as arguments ```(tx,ty,tz,cx,cy,cz,t,p,r) ``` plus a boolean value to indicate if it is an inverse transform or not. 
+An equivalent set of arguments ```(vec3(tx,ty,tz),vec3(cx,cy,cz),rotator(t,p,r)) ``` can also be provided.
+
+## Mesh Transforms
+
+Applying a transform to a mesh moves the mesh's nodes as described above. 
+The other fields and topologies are unchanged since they are not typically spatial data.
+If a field is meant to represent vectors in world coordinates (ie. has 3 columns where each entry is a 3-vector) then these must be transformed as well.
+
+All mesh scene representations in Eidolon have am applied transform which is the identity by default. 
+Since the above definition for transforms is affine and does not introduce complex transformations such as skew, applying a different transform to a mesh will always result in a mesh whose geometry is relative to itself unchanged but in a different position, orientation, and size.
+
+## Image Transforms
+
+Transforms are used to represent the relationship between an image in space and the reference quad or cube, depending on the image type.
+A 2D image in space can be conceived of as the reference quad (ie. the quad defined by points ```((0,0,0),(1,0,0),(0,1,0),(1,1,0))```) transformed to the size and position in space as dictated by the loaded data.
+Similarly a 3D image volume is the unit cube (ie. cube with minimum corner ```(0,0,0)``` and maximum corner ```(1,1,1)```) transformed to a size and position in space.
+
+Almost all file formats contain the following spatial information necessary to define this transform:
+
+ * **Position** ```(tx,ty,tz)``` -- this is the position in world coordinates where an image is defined to be placed at.
+   This position may be the center of the image or one of its corners, converting between definitions is straight forward. 
+   Eidolon defines the position as being the coordinate in world space of the image's minimal corner.
+
+ * **Pixel/Voxel Size** ```(px,py,pz)``` -- this is the size of each image component, pixels in 2D images and voxels in 3D images, and is therefore a 2-vector or a 3-vector. 
+
+ * **Image Dimension** ```(dx,dy,dz)``` -- this specifies the dimensions of the image itself, stated in terms of number of pixels/voxels in each dimensions.
+
+ * **Rotation** ```(y,p,r)``` -- this specifies the rotation of the image quad/cube around an origin, which like position is the center of the image, a specific corner, or a specified origin. 
+   A rotation of ```(0,0,0)``` is expected to represent an unrotated image aligned with the XY plane.
+   Eidolon defines the origin of rotation as the minimal corner of the image.
+
+Assuming that these four components are specified as expected by Eidolon, the final transform can be defined as ```(tx,ty,tz,px*dx,-py*dy,pz*dz,y,p,r)```.
+It is important to note that the y scale dimension is inverted since the y dimension of image data is interpreted as a down direction, thus a 2D image of dimensions ```(w,h)``` with no translation or rotation and unit size pixels is defined by the quad from ```(0,0,0)``` to ```(w,-h,0)```.
