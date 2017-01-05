@@ -47,7 +47,7 @@ This will scale the object first, rotate it, then translate it. Other orderings 
 
 Given this definition of the expected transform, we can specify such objects with the input values only:
 ```(tx,ty,tz,sx,sy,sz,y,p,r) ```. 
-Given this definition, the identity transform which represents no change to applied points in space is ```(0,0,0,1,1,1,0,0,0) ```.
+In this form, the identity transform which represents no change when applied points in space is ```(0,0,0,1,1,1,0,0,0) ```.
 
 Internally in Eidolon transforms are represented by the ```vec3```, ```rotator```, and ```transform``` types. 
 A ```vec3``` object is a vector in 3-space having x, y and z components.
