@@ -127,9 +127,10 @@ Eidolon's ```rotator``` type defines a constructor for calculating the rotation 
 A matrix form of this rotation is defined here, given that ```(cx,cy,cz)``` is the cross product of ```(rx,ry,rz)``` and ```(-dx,-dy,-dz)```:
 
 ```
-[rx -dx cx]
-[ry -dy cy]
-[rz -dz cz]
+[rx -dx cx 0]
+[ry -dy cy 0]
+[rz -dz cz 0]
+[0  0   0  1]
 ```
 
 The transform matrix relating the unit quad to the image's world coordinates is defined here:
@@ -141,7 +142,7 @@ The transform matrix relating the unit quad to the image's world coordinates is 
 [0       0       0 1 ]
 ```
 
-An alternative matrix can be defined which relates pixel indices to world coordinates is defined as:
+An alternative matrix which relates pixel indices to world coordinates is defined as:
 
 ```
 [rx*px dx*py 0 tx]
