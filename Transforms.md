@@ -142,6 +142,8 @@ The transform matrix relating the unit quad to the image's world coordinates is 
 [0       0       0 1 ]
 ```
 
+Multiplying this matrix by the column vector ```[i j 0 1]```, where ```(i,j)``` is a xi coordinate will result in a world space coordinate corresponding to that relative location in the image.
+
 An alternative matrix which relates pixel indices to world coordinates is defined as:
 
 ```
