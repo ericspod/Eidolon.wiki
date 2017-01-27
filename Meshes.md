@@ -35,8 +35,8 @@ vecs=listToMatrix([vec3(0,0,0),vec3(1,0,0),vec3(0.5,0,1)],'vecs')
 Index matrices define the topology of meshes by indexing those values in the nodes or fields matrices that define each element. 
 Each row of an index matrix defines one element, each integer in that row indexes a value in another matrix that gives the data value for that control point of the element. 
 
-Indices which define topologies must also have a element type, which is the name of a member of **ElemType**. 
-The element type defines the basis function, geometry, and other properties for a geometric object. 
+Indices which define topologies must also have a element type, which is the name of a member of **ElemType**.
+Each name in **ElemType** is keyed to an **ElemTypeDef** object which defines the basis function, geometry, and other properties for a geometric object. 
 This information is necessary to know how to interpolate values within the topology.
 
 An index set for a single triangle, whose nodes are defined above, can be defined as follows:
@@ -67,6 +67,28 @@ tri.meta(StdProps._isspatial,'True')
 
 This tag can also be set to `False` to make it explicit that a matrix is not a spatial topology, if no tag is set `meta()` returns an empty string which should be interpreted as an ambiguity or the equivalent to `False` depending on context. 
 The helper function **isSpatialIndex** checks this criteria. Typically this tag is set by the PyDataSet object when it is constructed. 
+
+#### Index Ordering
+
+The ordering of index values for an element in a topology is significant since the ordering of the basis functions in an **ElemTypeDef** is fixed.
+Eidolon orders elements for all types except lines based on the ordering of xi coordinate values for the indices, with vertices first.
+Indices are sorted first by xi2 values, then by xi1, then by xi0, and then vertices are moved to the beginning.
+This arranges the xi values for the non-vertex control points of an element in a spatially sorted order with the dimensions in a ascending order of significance.
+Line indices are always arranged from start to end, that is in ascending xi order. 
+
+
+For example, a **Tri2NL** element will have 6 indices arranged topologically as such:
+
+```
+2
+|\
+4 5
+|  \
+0-3-1
+```
+
+The xi values for these control points are *[(0.0, 0.0), (1.0, 0.0), (0.0, 1.0), (0.5, 0.0), (0.0, 0.5), (0.5, 0.5)]*.
+
 
 ### Fields
 
