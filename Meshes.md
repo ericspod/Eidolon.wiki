@@ -72,19 +72,19 @@ The helper function **isSpatialIndex** checks this criteria. Typically this tag 
 
 The ordering of index values for an element in a topology is significant since the ordering of the basis functions in an **ElemTypeDef** is fixed.
 Eidolon orders elements for all types except lines based on the ordering of xi coordinate values for the indices, with vertices first.
-Indices are sorted first by xi2 values, then by xi1, then by xi0, and then vertices are moved to the beginning.
-This arranges the xi values for the non-vertex control points of an element in a spatially sorted order with the dimensions in a ascending order of significance.
+Indices are sorted first by xi2 values, then by xi1, then by xi0, and then vertices are moved to the beginning of the element.
+This arranges the xi values for the non-vertex control points of an element in a spatially sorted order with the dimensions in an ascending order of significance.
 Line indices are always arranged from start to end, that is in ascending xi order. 
 
 
-For example, a **Tri2NL** element will have 6 indices arranged topologically as such:
+For example, a **Tri2NL** element will have 6 indices, and a **Quad2NL** will have 9,  arranged topologically as such:
 
 ```
-2
-|\
-4 5
-|  \
-0-3-1
+2       2-8-3
+|\      |   |
+4 5     5-6-7
+|  \    |   |
+0-3-1   0-4-1
 ```
 
 The xi values for these control points are *[(0.0, 0.0), (1.0, 0.0), (0.0, 1.0), (0.5, 0.0), (0.0, 0.5), (0.5, 0.5)]*.
