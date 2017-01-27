@@ -22,3 +22,8 @@ The cubic Hermite lines are not C1 continuous thus demonstrating that derivative
 
 [[linecompare.png]]
 
+These four points can be used to define a single continuous line object by considering the three lines as members of a piecewise object. 
+A piecewise object presents a continuous xi space spanning multiple elements which maps to the internal xi spaces of the elements.
+For the piecewise line each of the sublines defines a distinct 1D xi space from 0 to 1, values in the xi space for the piecewise object will correspond to a value in one of these.
+For example, a xi value of 1/6 in the piece object is equivalent to 0.5 in the first line. 
+This allows continuous lines, quads, or hexahedra to be defined with arbitrary numbers of nodes.
