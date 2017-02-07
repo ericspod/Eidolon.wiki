@@ -14,7 +14,7 @@ The definition for this function is derived from the generalized form [described
 ## Continuous Elements
 
 The Catmull-Rom basis allows continuous elements to be defined without having to calculate derivatives, which can be demonstrated by comparing line segments defined with cubic Hermite and Catmull-Rom bases.
-A line is defined as the quadruple *(p01,p0,p1,p1')* where *p0* and *p1* are points in space and *p0'* and *p1'* are their derivatives. 
+A line is defined as the quadruple *(p0',p0,p1,p1')* where *p0* and *p1* are points in space and *p0'* and *p1'* are their derivatives. 
 Given four vertices in space *a*, *b*, *c*, and *d*, three lines can be defined as the sets *(a,a,b,c)*, *(a,b,c,d)*, and *(b,c,d,d)*.  
 
 The figure below plot these lines using first the cubic Hermite basis function and then the Catmull-Rom basis function.
@@ -24,6 +24,6 @@ The cubic Hermite lines are not C1 continuous thus demonstrating that derivative
 
 These four points can be used to define a single continuous line object by considering the three lines as members of a piecewise object. 
 A piecewise object presents a continuous xi space spanning multiple elements which maps to the internal xi spaces of the elements.
-For the piecewise line each of the sublines defines a distinct 1D xi space from 0 to 1, values in the xi space for the piecewise object will correspond to a value in one of these.
+For the piecewise line each of the sublines defines a distinct 1D xi space from 0.0 to 1.0, values in the xi space for the piecewise object will correspond to a value in one of these.
 For example, a xi value of 1/6 in the piece object is equivalent to 0.5 in the first line. 
 This allows continuous lines, quads, or hexahedra to be defined with arbitrary numbers of nodes.
