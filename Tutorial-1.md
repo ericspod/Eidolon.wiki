@@ -1,5 +1,3 @@
-# Tutorial 1
-
 This tutorial covers loading a CHeart mesh and visualizing it. CHeart is the internal physics package used at KCL, its data format is a very simple series of matrix files. This is the simplest way of getting mesh data into Eidolon although other formats are supported. 
 
  1. In the Eidolon directory there will be libraries and Python source you need as well as the shell script **run.sh**. Use this shell script to start it up, which should look like the following:
