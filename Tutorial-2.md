@@ -1,5 +1,3 @@
-# Tutorial 2 
-
 This tutorial will walk you through loading a 1D mesh, generating a cylinder representation for it, and other effects.
 This all assumes you've done the first tutorial and are familiar with how to start Eidolon and do a few of the basic things. 
 
