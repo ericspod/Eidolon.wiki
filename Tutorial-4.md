@@ -1,5 +1,3 @@
-# Tutorial 4
-
 This tutorial will cover loading a DICOM directory and visualizing a static series. 
 
  1. Start Eidolon and then select from the menu "Import" -> "Dicom Directory"
