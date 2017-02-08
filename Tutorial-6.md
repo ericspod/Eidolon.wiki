@@ -1,5 +1,3 @@
-# Tutorial 6
-
 This tutorial covers loading a time-dependent image volume and cutting it with a slice plane. 
 This uses a GPU pixel shader to perform the cutting.
 
