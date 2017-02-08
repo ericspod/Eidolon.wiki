@@ -1,5 +1,3 @@
-# Tutorial 5 =
-
 This tutorial covers loading a time-dependent mesh which varies spatial in time with a time-dependent field. 
 The following steps will load the data from files, the equivalent code to do the same is in **tutorial5.py**. 
 The script file **tutorial5a.py** will produce the same results through procedural generation where the mesh is first constructed and then the field calculated.
