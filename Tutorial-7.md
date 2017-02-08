@@ -1,5 +1,3 @@
-# Tutorial 7 
-
 This tutorial covers creating isosurfaces and isolines for a mesh with a field. 
 
  1. Load the mesh and field data for Tutorial 1.
