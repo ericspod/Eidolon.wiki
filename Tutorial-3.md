@@ -1,5 +1,3 @@
-# Tutorial 3
-
 This tutorial will cover representing a vector data field as a set of billboards overlaid with a arrow texture. 
 This assumes you've done the other tutorials as well.
 
