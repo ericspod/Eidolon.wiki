@@ -8,6 +8,7 @@ This wiki will contain user interface information, tutorials, and technical info
    * [[Spectrum]] -- Spectrum widget
    * [[2DView]] -- 2D View
    * [[SegmentView]] -- 2D Segmentation View
+   * [[Screenshots]] -- overview of screenshot process and UI
   
  * API -- information on interacting with code and data structures
    * [Doxygen Docs](https://codedocs.xyz/ericspod/Eidolon/) 
