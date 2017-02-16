@@ -3,6 +3,9 @@ The menu item **File -> Take Screenshot(s)** prompts the user to choose a filena
 
 [[screenshot.png]]
 
+#### Path
+This give the chose filename to export the screenshot(s) to, and can be changed here or selected again through the dialog with the **Choose...** button.
+Acceptable file formats include **png**, **jpg**, **tiff**, **bmp**, and **tga**. 
 
 #### Source
 The dropdown list allows the user to choose which rendering component the screenshots are sourced from.
@@ -20,3 +23,4 @@ If time-dependent data is being rendered, Eidolon can render multiple images at 
 With **Single Timestep** selected (which is the default), the current timestep is rendered into the file specified in **Path**. 
 If **Multiple Timesteps** is selected, images are rendered from the **Start** time to the **End** time and stored in files numbered based on the filename specified in **Path**. 
 The **Frames/s** state how many frames should be rendered per second, and **Timesteps/s** states how many data timesteps there are per second (ie. assuming timesteps are milliseconds, a value of 500 produces a half time playback). 
+The total number of images will be stated given these parameters.
