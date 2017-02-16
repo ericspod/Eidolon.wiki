@@ -4,18 +4,18 @@ The simplest element is a 0-dimensional point representing data at a discrete lo
 
 A line is a 1-dimensional object projected into some n-dimensional space. The simplest is a linear (order 1) line defined by two data points and a linear interpolation basis function. Given a value `xi` from 0 to 1 representing the 1-dimensional interpolation between the line nodes `a` and `b`, the basis functions are `B(xi) = [(1-xi),xi]`.
 
-An element's topology defines the relationship between the data points in an element. For a linear line this states which point is the start of the line `a` and which is the end `b`. Node ordering in an element definition is important because the order of basis functions is fixed. The ordering for a linear line is simply `[0,1]` stating the first data point is the node at the start of the line and second at the end. 
+An element's topology defines the relationship between the data points in an element. For a linear line this states which point is the start of the line `a` and which is the end `b`. Node ordering in an element definition is important because the order of basis functions is fixed. The ordering for a linear line is simply `[0,1]` stating the first data point is the node at the start of the line and second at the end, higher order lines are similarly defined from first to last node. Elements of higher dimensions are sorted by their xi space coordinate in ascending component precedence (ie. sort first by last xi coordinate component) with vertices given first. 
 
 ## Shape, Basis Functions, Order
 
 An element type definition has a shape which defines the basic geometric shape and topology. Eidolon defines the following shapes for element type definitions:
 
  * Point
- * Line (line)
- * Triangle (tri)
- * Quadrilateral (quad)
- * Tetrahedron (tet)
- * Hexahedron (hex)
+ * Line (Line)
+ * Triangle (Tri)
+ * Quadrilateral (Quad)
+ * Tetrahedron (Tet)
+ * Hexahedron (Hex)
 
 The basis functions define how nodes of an element are weighted when summed in the interpolation process. Eidolon defines the Nodal Lagrange basis functions for the above geometries, as well as a few more specialized ones including Catmull-Rom for quadrilaterals and hexahedra only. 
 
