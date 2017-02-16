@@ -13,6 +13,7 @@ This wiki will contain user interface information, tutorials, and technical info
    * [Doxygen Docs](https://codedocs.xyz/ericspod/Eidolon/) 
    * [[Application-Concepts]] -- list of key conceptual notions in the architecture
    * [[Meshes]] -- mesh, topology, and field concepts overview
+   * [[Element-Type-Definition]] -- mathematical definition of mesh element types
    * [[CHeartFormat]] -- file format used for really basic mesh loading
    * [[Catmull-Rom-Basis-Definition]] -- discussion of Catmull-Rom basis definition
  
