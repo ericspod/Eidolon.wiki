@@ -21,6 +21,7 @@ Changing the aspect ratio of the output will cause the renderer to adjust the wi
 #### Timestep(s)
 If time-dependent data is being rendered, Eidolon can render multiple images at set time intervals. 
 With **Single Timestep** selected (which is the default), the current timestep is rendered into the file specified in **Path**. 
+
 If **Multiple Timesteps** is selected, images are rendered from the **Start** time to the **End** time and stored in files numbered based on the filename specified in **Path**. 
 The **Frames/s** state how many frames should be rendered per second, and **Timesteps/s** states how many data timesteps there are per second (ie. assuming timesteps are milliseconds, a value of 500 produces a half time playback). 
 The total number of images will be stated given these parameters.
@@ -40,7 +41,7 @@ out=out.gif
 
 palette="./palette.png"
 
-filters="fps=15,scale=-1:-1:flags=lanczos"
+filters="fps=25,scale=-1:-1:flags=lanczos"
 
 ffmpeg -v warning  -i $in -vf "$filters,palettegen" -y $palette
 ffmpeg -v warning -framerate 10 -i $in -i $palette -lavfi "$filters [x]; [x][1:v] paletteuse" -y $out
