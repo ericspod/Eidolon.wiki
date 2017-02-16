@@ -24,3 +24,24 @@ With **Single Timestep** selected (which is the default), the current timestep i
 If **Multiple Timesteps** is selected, images are rendered from the **Start** time to the **End** time and stored in files numbered based on the filename specified in **Path**. 
 The **Frames/s** state how many frames should be rendered per second, and **Timesteps/s** states how many data timesteps there are per second (ie. assuming timesteps are milliseconds, a value of 500 produces a half time playback). 
 The total number of images will be stated given these parameters.
+
+### Making Animated Gif Files
+
+Screenshots captured over time can be put together into an animated gif file using various tools.
+In **GIMP** the first image can be opened with the following frames imported as layers, a gif can then be exported where the user will be prompted to set the animation speed. 
+On the command line **ImageMagick** can also be used to do the same thing, and **PIL** in Python scripts can also be used. 
+The results for these strategies aren't always optimal because gif files are paletted and typically default or suboptimal palettes are chosen by the export libraries.
+
+A more consistently agreeable result can be made using **ffmpeg**, first to calculate a palette then encode a gif using it. Assuming your input files are named **out0000.png**, **out0001.png**, etc. and the output file is to be **out.gif**,  the following shell script will invoke ffmpeg to perform this operation:
+
+```sh
+in=out%04d.png
+out=out.gif
+
+palette="./palette.png"
+
+filters="fps=15,scale=-1:-1:flags=lanczos"
+
+ffmpeg -v warning  -i $in -vf "$filters,palettegen" -y $palette
+ffmpeg -v warning -framerate 10 -i $in -i $palette -lavfi "$filters [x]; [x][1:v] paletteuse" -y $out
+```
