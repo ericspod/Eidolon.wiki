@@ -46,3 +46,6 @@ filters="fps=25,scale=-1:-1:flags=lanczos"
 ffmpeg -v warning  -i $in -vf "$filters,palettegen" -y $palette
 ffmpeg -v warning -framerate 10 -i $in -i $palette -lavfi "$filters [x]; [x][1:v] paletteuse" -y $out
 ```
+
+ffmpeg also supports other formats including mpg, avi, mp4, and webm if desired.
+Simply change the extension of the output filename.
