@@ -1,4 +1,4 @@
-Eidolon provides the facility for generating screenshots from the main window, secondary windows, or the whole UI as single shots or as time series.
+Eidolon provides the facility for generating screenshots from the main window, secondary windows, or the whole UI as **single shots** or as **time series**.
 The menu item **File -> Take Screenshot(s)** prompts the user to choose a filename (which is an initial template name for time series) and then presents this window:
 
 [[screenshot.png]]
