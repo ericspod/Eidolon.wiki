@@ -38,6 +38,7 @@ Each row of an index matrix defines one element, each integer in that row indexe
 Indices which define topologies must also have a element type, which is the name of a member of **ElemType**.
 Each name in **ElemType** is keyed to an **ElemTypeDef** object which defines the basis function, geometry, and other properties for a geometric object. 
 This information is necessary to know how to interpolate values within the topology.
+See [[Element-Type-Definition]] for in-depth discussion of the element type definition.
 
 An index set for a single triangle, whose nodes are defined above, can be defined as follows:
 
@@ -90,6 +91,7 @@ For example, a **Tri2NL** element will have 6 indices, and a **Quad2NL** will ha
 
 The xi values for these control points are *[(0.0, 0.0), (1.0, 0.0), (0.0, 1.0), (0.5, 0.0), (0.0, 0.5), (0.5, 0.5)]* for the **Tri2NL** and *[(0.0, 0.0), (1.0, 0.0), (0.0, 1.0), (1.0, 1.0), (0.5, 0.0), (0.0, 0.5), (0.5, 0.5), (1.0, 0.5), (0.5, 1.0)]* for the **Quad2NL**.
 
+Again refer to [[Element-Type-Definition]] for further details.
 
 ### Fields
 
