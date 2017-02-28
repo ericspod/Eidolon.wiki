@@ -25,7 +25,7 @@ Casting a data array of double values to an array of `vec3` is thus possible in 
 
 ### rotator 
 
-(Doxygen docs)[https://codedocs.xyz/ericspod/Eidolon/classRenderTypes_1_1rotator.html]
+[Doxygen docs](https://codedocs.xyz/ericspod/Eidolon/classRenderTypes_1_1rotator.html)
 
 This class represents a rotation in 3D space. It internally uses a quaternion to represent this rotation but can be constructed in a number of ways. Multiplying rotators together produces a compound rotator representing both operations. Multiplying a `vec3` object on the right-hand side of * will rotate that vector in space around the origin. 
 
@@ -70,6 +70,8 @@ r=rotator(yaw,pitch,roll)
 ```
 
 ### Matrix<T>
+
+[Doxygen docs](https://codedocs.xyz/ericspod/Eidolon/classRenderTypes_1_1Matrix.html)
 
 This template class is accessible in Python for the types vec3, color, real, and indexval. These are respectively named **Vec3Matrix**, **ColorMatrix**, **RealMatrix**, and **IndexMatrix**.
 
