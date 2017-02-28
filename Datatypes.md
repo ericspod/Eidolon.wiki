@@ -13,12 +13,21 @@ In Python, real is equivalent to **float**, and the three integer types to **int
 
 ### vec3 
 
+[Doxygen docs](https://codedocs.xyz/ericspod/Eidolon/classRenderTypes_1_1vec3.html)
 
-This class is defined in C++ and used extensively in both languages. It obviously defines the basic 3D vector type with the standard sets of operators. 
+This class is defined in C++ and used extensively in both languages. 
+It defines the basic 3D vector type with the standard sets of operators and a broad range of methods defining mathematical concepts. 
+The Doxygen docs describe the C++ version of the type, all of these methods are present in Python with the same interface so this suffices for the Python documentation.
+
+Internally `vec3` defines no virtual methods and has only three `real` value members `x`, `y`, and `z` in that order. 
+Each instance therefore occupies 24 bytes in memory (3 8-byte doubles back-to-back) and performs no clean-up.
+Casting a data array of double values to an array of `vec3` is thus possible in C++, and allows the conversion between `RealMatrix` and `Vec3Matrix`.
 
 ### rotator 
 
-This class represents a rotation in 3D space. It internally uses quaternions to represent this rotation but can be constructed in a number of ways. Multiplying rotators together produces a compound rotator representing both operations. Multiplying a vec3 object on the right-hand side of * will rotate that vector in space around the origin. 
+(Doxygen docs)[https://codedocs.xyz/ericspod/Eidolon/classRenderTypes_1_1rotator.html]
+
+This class represents a rotation in 3D space. It internally uses a quaternion to represent this rotation but can be constructed in a number of ways. Multiplying rotators together produces a compound rotator representing both operations. Multiplying a `vec3` object on the right-hand side of * will rotate that vector in space around the origin. 
 
 **Axis Form:** Given an axis vector **v** a rotation of **r** radians around **v** can be constructed as such::
 
