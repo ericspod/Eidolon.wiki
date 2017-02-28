@@ -3,6 +3,9 @@ Welcome to the Eidolon wiki!
 This wiki will contain user interface information, tutorials, and technical information.
 
  * [[Usage]] -- command line usage
+
+ * [[Application-Concepts]] -- list of key conceptual notions in the application
+
  * [[Interface]] -- user interface overview
    * [[Material]] -- Material dialog box
    * [[Spectrum]] -- Spectrum widget
@@ -12,7 +15,7 @@ This wiki will contain user interface information, tutorials, and technical info
   
  * API -- information on interacting with code and data structures
    * [Doxygen Docs](https://codedocs.xyz/ericspod/Eidolon/) 
-   * [[Application-Concepts]] -- list of key conceptual notions in the architecture
+   * [[Datatypes]] -- overview of mathematical datatypes, containers, etc.
    * [[Meshes]] -- mesh, topology, and field concepts overview
    * [[Element-Type-Definition]] -- mathematical definition of mesh element types
    * [[CHeartFormat]] -- file format used for really basic mesh loading
