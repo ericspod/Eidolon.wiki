@@ -3,10 +3,10 @@
 A few primitive types have been defined in the C++ headers for binding with Python. The following are the importance ones you'll encounter:
 
 ```c
-typedef double real; // real value data type for internal code and file formats
-typedef unsigned int sval; // size value, fixed at 32bits even on 64bit platforms
-typedef unsigned int rgba; // 32bit color data type
-typedef unsigned int indexval; // index value data type for internal code and file formats
+typedef double real; // real value for internal code and file formats
+typedef unsigned int sval; // size value, fixed at 32bits on all platforms
+typedef unsigned int rgba; // 32bit color 
+typedef unsigned int indexval; // index value for internal code and file formats
 ```
 
 In Python, real is equivalent to **float**, and the three integer types to **int**.
