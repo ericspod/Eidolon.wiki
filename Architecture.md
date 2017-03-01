@@ -17,7 +17,8 @@ This module is the only component of Eidolon where third-party compiled code is 
 The **RenderTypes** module implements the C++ data structures used throughout the C++ and Python system. 
 These include the math types **vec3**, **rotator**, **transform**, and the **{Vec3|Real|Color|Index}Matrix** data structures collectively implemented by the template type **Matrix<T>**.
 It also provides **Figure** and its subtypes, **Material**, **Camera**, **RenderScene**, and others which are abstract interface types implementing no behaviour themselves.
-These collectively define the interface between the binding layer and the underlying renderer with the expectation that they will be implemented by another module to actually provide the concrete types.
+These collectively define the abstract interface between the binding layer and the underlying renderer with the expectation that they will be implemented by another module to actually provide the concrete types.
+
 This is done by OgreRenderTypes whose members inherit these interface types to wrap Ogre concepts and objects behind this abstraction layer.
 How this relates to the binding layer is explained below. 
-
+Although only the Ogre bindings are present, if another rendering engine is to be used instead then types can be similarly defined for it to implement the interface types without having to change any other part of the code (other than **getRenderAdapter()** which has to return a concrete adapter object).
