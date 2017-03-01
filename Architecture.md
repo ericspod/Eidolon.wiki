@@ -28,5 +28,14 @@ Although only the Ogre bindings are present, if another rendering engine is to b
 C++ objects are accessed in Python through binding code compiled against the CPython API.
 PyQt, Numpy, Scipy, and other third-party libraries do this in their own ways which Eidolon only imports as Python packages. 
 To interface with the renderer and associated C++ modules defined in the C++ layer, Cython is used to create wrapper types accessible in Python.
+The wrapper classes provide the same interface as the C++ types they represent wherever possible given the limitations of the language, so the Doxygen documentation for these is almost always correct in Python.
+
+**Renderer.pyx** defines these wrappers as Cython classes. 
+Internally each class holds a pointer to the wrapped object, except for **vec3**, **color**, **rotator**, **transform**, **Ray**, and **Config** which have local instances instead for efficiency.
+The lifetime of these objects is entirely maintained by Python, the wrapped C++ types must be defined in a way which permits this and doesn't require ownership by non-wrapped C++ objects. 
+This isn't a problem for the local instance types like vec3 since they maintain no internal pointers to other objects nor are they pointed to by any objects.
+
+Cython requires an interface file be defined for native code before it can be accessed, this is provided by **RenderTypes.pxd**.
+
 
 ## Python layer
