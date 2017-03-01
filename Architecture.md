@@ -22,3 +22,11 @@ These collectively define the abstract interface between the binding layer and t
 This is done by OgreRenderTypes whose members inherit these interface types to wrap Ogre concepts and objects behind this abstraction layer.
 How this relates to the binding layer is explained below. 
 Although only the Ogre bindings are present, if another rendering engine is to be used instead then types can be similarly defined for it to implement the interface types without having to change any other part of the code (other than **getRenderAdapter()** which has to return a concrete adapter object).
+
+## Binding Layer
+
+C++ objects are accessed in Python through binding code compiled against the CPython API.
+PyQt, Numpy, Scipy, and other third-party libraries do this in their own ways which Eidolon only imports as Python packages. 
+To interface with the renderer and associated C++ modules defined in the C++ layer, Cython is used to create wrapper types accessible in Python.
+
+## Python layer
