@@ -21,7 +21,11 @@ These collectively define the abstract interface between the binding layer and t
 
 This is done by OgreRenderTypes whose members inherit these interface types to wrap Ogre concepts and objects behind this abstraction layer.
 How this relates to the binding layer is explained below. 
-Although only the Ogre bindings are present, if another rendering engine is to be used instead then types can be similarly defined for it to implement the interface types without having to change any other part of the code (other than **getRenderAdapter()** which has to return a concrete adapter object).
+Although only the Ogre bindings are present, if another rendering engine is to be used instead then types can be similarly defined to implement the interface types for it without having to change any other part of the code 
+
+OgreRenderTypes also provides the implementation for **getRenderAdapter()** which in its declaration in **RenderTypes.h** returns an instance of **RenderAdapter**, but in this definition returns an instance of **OgreRenderAdapter**.
+This function is the entry point to the rendering module since RenderAdapter is used to create a **RenderScene**, which in turn is the factory for all other renderer-related objects, eg. figures. 
+If another renderer binding is present, changing the object this function returns will change which binding is used.
 
 ## Binding Layer
 
@@ -36,6 +40,11 @@ The lifetime of these objects is entirely maintained by Python, the wrapped C++ 
 This isn't a problem for the local instance types like vec3 since they maintain no internal pointers to other objects nor are they pointed to by any objects.
 
 Cython requires an interface file be defined for native code before it can be accessed, this is provided by **RenderTypes.pxd**.
+An important property of this file is that the interface definitions are for the types in **RenderTypes** specifically and do not mention Ogre types.
+This implies that the binding classes in Render.pyx do not reference Ogre in any way, but still store references to Ogre objects acquired through calling getRenderAdapter() which returns an Ogre-specific object.
+For example, the Cython type **RenderAdapter** will wrap the OgreRenderAdapter instance getRenderAdapter() returns although its interface only expects an instance of RenderAdapter as defined in RenderTypes.h.
+The file RenderTypes.pxd is thus part of the abstraction layer hiding Ogre-specific types behind an interface of C++ types and their Cython equivalents.
+
 
 
 ## Python layer
