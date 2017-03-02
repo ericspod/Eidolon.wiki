@@ -48,6 +48,10 @@ This implies that the binding classes in Render.pyx do not reference Ogre in any
 For example, the Cython type **RenderAdapter** will wrap the OgreRenderAdapter instance getRenderAdapter() returns, although its interface expects an instance of RenderAdapter as defined in RenderTypes.h.
 The file RenderTypes.pxd is thus part of the abstraction layer hiding Ogre-specific types behind an interface of C++ types and their Cython equivalents.
 
+This relationship between types, abstraction layer, and Cython bindings is illustrated here for a few of the principle types:
+
+[[BindingLayers.png]]
+
 The Cython bindings are thus programmed to the interface provided by RenderTypes but use instances of types in OgreRenderTypes.
 With these types in place, the Cython module is compiled into a shared object loaded at runtime as a Python module.
 Ogre objects implemented in C++ are thus accessed in Python through the abstract layer of RenderTypes which filter out any complex programming details specific to that renderer.
