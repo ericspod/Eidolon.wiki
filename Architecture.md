@@ -63,7 +63,7 @@ The architectural focus of this layer is to maintain MVC separation between conc
 
 The MVC separation between model, view, and controller is defined in terms of module relationship and contents:
 
- * **Model** -- The model is defined by the base datatypes in the **Renderer** module imported through Cython from C++, and the **SceneObject** class and its subtypes. All loaded data is defined exclusively by SceneObject instances in Eidolon, which use the *Matrix types in Renderer to store mesh or image data. SceneObject is responsible only for storage, using only the simple algorithms needed for data representation. **SceneObjectRepr** instances represent the visualization of the data in their SceneObject parent objects. These also do not perform any calculation but store the data needed by the renderer.
+ * **Model** -- The model is defined by the base datatypes in the **Renderer** module imported through Cython from C++, and the **SceneObject** class and its subtypes. All loaded data is defined exclusively by SceneObject instances in Eidolon, which use the \*Matrix types in Renderer to store mesh or image data. SceneObject is responsible only for storage, using only the simple algorithms needed for data representation. **SceneObjectRepr** instances represent the visualization of the data in their SceneObject parent objects. These also do not perform any calculation but store the data needed by the renderer.
 
  * **View** -- The view is represented by the GUI which is primarily defined in **VisualizerUI.py** plus a few secondary source files. There is UI code in a few other places outside these files for defining a few minor UI elements or for responding to events. The intent is to concentrate the core of the UI in the source files for that purpose but because the view is a cross-cutting concern these few places access PyQt for the sake of coherency.
 
@@ -72,3 +72,19 @@ The MVC separation between model, view, and controller is defined in terms of mo
 SceneManager and its components is the top of the module hierarchy in Eidolon, they collectively control the UI, plugins, and scene objects. Plugins are a group of different objects bring various functionalities into the system, these control the algorithms and scene objects involved in creating and manipulating data, as well as providing UI panels and minimal UI control code when necessary. Next in the hierarchy is the UI module and SceneObject module which are always controlled by those above and do not themselves implement important behaviour. The Utils.py and SceneUtils.py files contain a variety of functions and types used throughout the system, they represent a catch-all basket of things at the bottom of the system. 
 
 ## Plugins
+
+Plugins are an essential component to Eidolon.
+They implement the code necessary for importing and exporting data, generating representations from scene objects, introducing special-purpose algorithms and datatypes, defining custom GUI components, and driving the UI for scene objects and representations. 
+A plugin is represented at runtime by instances of **ScenePlugin** subtypes which override inherited methods to interface their introduced code with the system, the protocol for which is defined by these methods whose documentation describes their use. 
+Plugins contain many cross-cutting concerns so necessarily end up containing UI and control code, as well as mixing other concepts kept more separate in the main system.
+
+A plugin is typically loaded at initialization time at which point they can access and augment the UI, modify enum data structures containing bindings between concepts, or otherwise modify the system however they wish. 
+Python is very permissive in how an object can be modified while live, so this in conjunction with dynamic typing permits plugins to change just about any aspect of the system. 
+
+A SceneObject or SceneObjectRepr instance is entirely controlled by its associated plugin. 
+The code for generating the visualization data is either in the plugin or accessed through it, as well as the code for loading and saving the data. 
+ScenePlugin's two main subtypes, **MeshScenePlugin** and **ImageScenePlugin**, implement the code for their respective SceneObject types.
+
+
+
+ 
