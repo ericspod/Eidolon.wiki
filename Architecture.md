@@ -53,3 +53,5 @@ With these types in place, the Cython module is compiled into a shared object lo
 Ogre objects implemented in C++ are thus accessed in Python through the abstract layer of RenderTypes which filter out any complex programming details specific to that renderer.
 
 ## Python layer
+
+## Plugins
