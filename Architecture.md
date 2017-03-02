@@ -58,4 +58,15 @@ Ogre objects implemented in C++ are thus accessed in Python through the abstract
 
 ## Python layer
 
+Most of the logic for Eidolon is implemented in the Python layer, with non-Python components accessed through interfaces are previously described. 
+The architectural focus of this layer is to maintain MVC separation between concerns while providing a plugin interface permitting extension and augmentation of core system.
+
+The MVC separation between model, view, and controller is defined in terms of module relationship and contents:
+
+ * **Model** -- The model is defined by the base datatypes in the **Renderer** module imported through Cython from C++, and the **SceneObject** class and its subtypes. All loaded data is defined exclusively by SceneObject instances in Eidolon, which use the *Matrix types in Renderer to store mesh or image data. SceneObject is responsible only for storage, using only the simple algorithms needed for data representation. **SceneObjectRepr** instances represent the visualization of the data in their SceneObject parent objects. These also do not perform any calculation but store the data needed by the renderer.
+
+ * **View** -- The view is represented by the GUI which is primarily defined in **VisualizerUI.py** plus a few secondary source files. There is UI code in a few other places outside these files for defining a few minor UI elements or for responding to events. The intent is to concentrate the core of the UI in the source files for that purpose but because the view is a cross-cutting concern these few places access PyQt for the sake of coherency.
+
+ * **Controller** -- The controller is represented by algorithms for processing data, UI driver code, and components implementing the core system. The **SceneManager** object is the root of control for the system, it provides the interface to add scene objects, execute tasks asynchronously, manipulate the UI and rendering objects, interface with plugins, and other roles. To avoid being a god object 
+
 ## Plugins
