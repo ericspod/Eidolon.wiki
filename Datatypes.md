@@ -69,6 +69,16 @@ A rotator can also be constructed from these angles:
 r=rotator(yaw,pitch,roll)
 ```
 
+### transform
+
+[Doxygen docs](https://codedocs.xyz/ericspod/Eidolon/classRenderTypes_1_1transform.html)
+
+The transform object represents the application of scale, rotation, and translation operations in 3D. 
+Multiplying a vec3 by a transform will apply these operations in that order.
+An inverse transform applies the operations in the opposite order under the assumption that the scale, rotation, and translation components are the inverse values from an original transform.
+
+
+
 ### Matrix<T>
 
 [Doxygen docs](https://codedocs.xyz/ericspod/Eidolon/classRenderTypes_1_1Matrix.html)
