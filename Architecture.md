@@ -31,12 +31,14 @@ If another renderer binding is present, changing the object this function return
 
 C++ objects are accessed in Python through binding code compiled against the CPython API.
 PyQt, Numpy, Scipy, and other third-party libraries do this in their own ways which Eidolon only imports as Python packages. 
+
 To interface with the renderer and associated C++ modules defined in the C++ layer, Cython is used to create wrapper types accessible in Python.
 The wrapper classes provide the same interface as the C++ types they represent wherever possible given the limitations of the language, so the Doxygen documentation for these is almost always correct in Python.
 
 **Renderer.pyx** defines these wrappers as Cython classes. 
 Internally each class holds a pointer to the wrapped object, except for **vec3**, **color**, **rotator**, **transform**, **Ray**, and **Config** which have local instances instead for efficiency.
 Methods are defined in the classes which wrap the equivalent method of the wrapped object, doing the argument unwrapping and return value wrapping needed to interface with Python.
+
 The lifetime of these objects is entirely maintained by Python, the wrapped C++ types must be defined in a way which permits this and doesn't require ownership by non-wrapped C++ objects. 
 This isn't a problem for the local instance types like vec3 since they maintain no internal pointers to other objects nor are they pointed to by any objects.
 
@@ -46,6 +48,8 @@ This implies that the binding classes in Render.pyx do not reference Ogre in any
 For example, the Cython type **RenderAdapter** will wrap the OgreRenderAdapter instance getRenderAdapter() returns, although its interface expects an instance of RenderAdapter as defined in RenderTypes.h.
 The file RenderTypes.pxd is thus part of the abstraction layer hiding Ogre-specific types behind an interface of C++ types and their Cython equivalents.
 
-
+The Cython bindings are thus programmed to the interface provided by RenderTypes but use instances of types in OgreRenderTypes.
+With these types in place, the Cython module is compiled into a shared object loaded at runtime as a Python module.
+Ogre objects implemented in C++ are thus accessed in Python through the abstract layer of RenderTypes which filter out any complex programming details specific to that renderer.
 
 ## Python layer
