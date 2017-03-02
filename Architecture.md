@@ -14,12 +14,12 @@ It provides facilities for accessing these APIs, managing resources, and impleme
 Eidolon integrates with Ogre3D by subtyping Ogre classes in **OgreRenderTypes** to present simplified wrappers for renderer objects, as well as provide a simple scene manager interface. 
 This module is the only component of Eidolon where third-party compiled code is directly interfaced at the C++ level.
 
-The **RenderTypes** module implements the C++ data structures used throughout the C++ and Python system. 
+The **RenderTypes** module implements the C++ types and data structures used throughout the C++ and Python system. 
 These include the math types **vec3**, **rotator**, **transform**, and the **{Vec3|Real|Color|Index}Matrix** data structures collectively implemented by the template type **Matrix<T>**.
 It also provides **Figure** and its subtypes, **Material**, **Camera**, **RenderScene**, and others which are abstract interface types implementing no behaviour themselves.
 These collectively define the abstract interface between the binding layer and the underlying renderer with the expectation that they will be implemented by another module to actually provide the concrete types.
 
-This is done by OgreRenderTypes whose members inherit these interface types to wrap Ogre concepts and objects behind this abstraction layer.
+This is done by OgreRenderTypes whose members inherit these interface types to wrap Ogre concepts and objects behind the abstraction layer.
 How this relates to the binding layer is explained below. 
 Although only the Ogre bindings are present, if another rendering engine is to be used instead then types can be similarly defined to implement the interface types for it without having to change any other part of the code 
 
@@ -36,13 +36,14 @@ The wrapper classes provide the same interface as the C++ types they represent w
 
 **Renderer.pyx** defines these wrappers as Cython classes. 
 Internally each class holds a pointer to the wrapped object, except for **vec3**, **color**, **rotator**, **transform**, **Ray**, and **Config** which have local instances instead for efficiency.
+Methods are defined in the classes which wrap the equivalent method of the wrapped object, doing the argument unwrapping and return value wrapping needed to interface with Python.
 The lifetime of these objects is entirely maintained by Python, the wrapped C++ types must be defined in a way which permits this and doesn't require ownership by non-wrapped C++ objects. 
 This isn't a problem for the local instance types like vec3 since they maintain no internal pointers to other objects nor are they pointed to by any objects.
 
 Cython requires an interface file be defined for native code before it can be accessed, this is provided by **RenderTypes.pxd**.
 An important property of this file is that the interface definitions are for the types in **RenderTypes** specifically and do not mention Ogre types.
 This implies that the binding classes in Render.pyx do not reference Ogre in any way, but still store references to Ogre objects acquired through calling getRenderAdapter() which returns an Ogre-specific object.
-For example, the Cython type **RenderAdapter** will wrap the OgreRenderAdapter instance getRenderAdapter() returns although its interface only expects an instance of RenderAdapter as defined in RenderTypes.h.
+For example, the Cython type **RenderAdapter** will wrap the OgreRenderAdapter instance getRenderAdapter() returns, although its interface expects an instance of RenderAdapter as defined in RenderTypes.h.
 The file RenderTypes.pxd is thus part of the abstraction layer hiding Ogre-specific types behind an interface of C++ types and their Cython equivalents.
 
 
