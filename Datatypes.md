@@ -23,25 +23,32 @@ Internally `vec3` defines no virtual methods and has only three `real` value mem
 Each instance therefore occupies 24 bytes in memory (3 8-byte doubles back-to-back) and performs no clean-up.
 Casting a data array of double values to an array of `vec3` is thus possible in C++, and allows the conversion between `RealMatrix` and `Vec3Matrix`.
 
+Five combinations of constructor arguments are possible:
+ * `vec3(x,y,z)`: set the X, Y, Z vector components to the given arguments
+ * `vec3()`: equivalent to `vec3(0,0,0)`
+ * `vec3(c)`: equivalent to `vec3(c,c,c)`
+ * `vec3(x,y)`: equivalent to `vec3(x,y,0)`
+ * `vec3(v)`: equivalent to `vec3(v.x(),v.y(),v.z())`
+
 ### rotator 
 
 [Doxygen docs](https://codedocs.xyz/ericspod/Eidolon/classRenderTypes_1_1rotator.html)
 
 This class represents a rotation in 3D space. It internally uses a quaternion to represent this rotation but can be constructed in a number of ways. Multiplying rotators together produces a compound rotator representing both operations. Multiplying a `vec3` object on the right-hand side of * will rotate that vector in space around the origin. 
 
-**Axis Form:** Given an axis vector **v** a rotation of **r** radians around **v** can be constructed as such::
+**Axis Form:** Given an axis vector `v` a rotation of `r` radians around `v` can be constructed as such::
 
 ```python
 r=rotator(v,r)
 ```
 
-**Vector Form:** Given vector **v1** and **v2**, a rotation around the axis **v1.cross(v2)** to rotate from **v1** to **v2** can be constructed as such:
+**Vector Form:** Given vector `v1` and `v2`, a rotation around the axis `v1.cross(v2)` to rotate from `v1` to `v2` can be constructed as such:
 
 ```python
 r=rotator(v1,v2)
 ```
 
-This is useful, for example, in defining the rotation from a reference plane normal to an actual normal. Image planes are defined with Z+ axis as the normal for unrotated planes, so for a plane with normal **v**, **rotator(vec3(0,0,1),v)** defines the transform to align any vector with that plane.
+This is useful, for example, in defining the rotation from a reference plane normal to an actual normal. Image planes are defined with Z+ axis as the normal for unrotated planes, so for a plane with normal `v`, `rotator(vec3(0,0,1),v)` defines the transform to align any vector with that plane.
 
 **Matrix Form:** Given a rotation matrix of the form
 
@@ -58,7 +65,7 @@ a rotator can be constructed to represent the same transform with this construct
 r=rotator(a,b,c,d,e,f,g,h,i)
 ```
 
-**Euler Angles:** The yaw/pitch/roll angles can be extracted from a rotator with the named accessor methods, as well as **getEulers()** in Python which returns a 3-tuple of values:
+**Euler Angles:** The yaw/pitch/roll angles can be extracted from a rotator with the named accessor methods, as well as `getEulers()` in Python which returns a 3-tuple of values:
 
 ```python
 yaw,pitch,roll=r.getEulers()
@@ -77,7 +84,61 @@ The transform object represents the application of scale, rotation, and translat
 Multiplying a vec3 by a transform will apply these operations in that order.
 An inverse transform applies the operations in the opposite order under the assumption that the scale, rotation, and translation components are the inverse values from an original transform.
 
+The * operator is used to apply a transform `tr` to a `vec3` object `v`:
 
+```python
+vt=tr*v
+```
+
+**Vector Form:** Given a translation vector `v`, a scale vector `s`, and rotator `r`, a transform is constructed as such:
+
+```python
+tr=transform(t,s,r)
+```
+
+Applying this transform to a vector `v` is equivalent to:
+
+```python
+vt=t+(r*(s*v))
+```
+
+Given the same arguments, an inverse transform is constructed as such (note the boolean arguments omitted above indicating the transform is inverse):
+
+```python
+itr=transform(-t,s.inv(),r.inverse(),True)
+```
+
+This is equivalent to:
+
+```python
+itr=tr.inverse()
+```
+
+Applying this transform to a vector `v` is equivalent to:
+
+```python
+vt=s.inv()*(r.inverse()*(v-t))
+```
+
+**Component Form:** 
+
+A transform can be constructed by providing the vector or rotator components directly:
+
+```python
+tx,ty,tz=t
+sx,sy,sz=s
+yaw,pitch,roll=r.getEulers()
+
+tr=transform(tx,ty,tz,sx,sy,sz,yaw,pitch,roll)
+```
+
+**Directional Transform:**
+
+Transforms should not normally be applied to directional vectors since the translation component affects direction in a meaningless way. A transform with a zero-length translation component should be used, which can be constructed from an existing transform `tr` as such:
+
+```python
+dtr=tr.directional()
+```
 
 ### Matrix<T>
 
