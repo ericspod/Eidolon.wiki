@@ -34,7 +34,13 @@ Five combinations of constructor arguments are possible:
 
 [Doxygen docs](https://codedocs.xyz/ericspod/Eidolon/classRenderTypes_1_1rotator.html)
 
-This class represents a rotation in 3D space. It internally uses a quaternion to represent this rotation but can be constructed in a number of ways. Multiplying rotators together produces a compound rotator representing both operations. Multiplying a `vec3` object on the right-hand side of * will rotate that vector in space around the origin. 
+This class represents a rotation in 3D space. It internally uses a quaternion to represent this rotation but can be constructed in a number of ways. Multiplying rotators together produces a compound rotator representing both operations. 
+
+Multiplying a rotator `r` with a `vec3` object `v` will rotate that vector in space around the origin:
+
+```python
+rv=r*v
+```
 
 **Axis Form:** Given an axis vector `v` a rotation of `r` radians around `v` can be constructed as such::
 
