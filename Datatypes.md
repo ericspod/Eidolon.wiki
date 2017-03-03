@@ -152,4 +152,9 @@ dtr=tr.directional()
 
 This template class is accessible in Python for the types vec3, color, real, and indexval. These are respectively named **Vec3Matrix**, **ColorMatrix**, **RealMatrix**, and **IndexMatrix**.
 
+The purpose of this type is to define efficient 2D matrices to store mesh and image information, ie. matrices of vectors representing nodes, of integers to represent topology indices, and of reals to represent greyscale images.
+Being accessible in both Python and C++ these matrices are primary means of transferring data in bulk between components implemented in these languages.
+
+An important concurrency feature is the ability to allocate the internal data array in shared memory so that multiple processes can access and modify the same matrix at once.
+This allows a concurrent algorithm to be executed on processes which accesses existing matrix data and fills in computed data on a common matrix in disjoint areas. Return values can be stored in shared matrices which eliminates the need to copy or serialize results when communicated back to the parent process.  
 
