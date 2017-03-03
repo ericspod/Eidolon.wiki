@@ -15,14 +15,13 @@ This wiki will contain user interface information, tutorials, and technical info
   
  * API -- information on interacting with code and data structures
    * [Doxygen Docs](https://codedocs.xyz/ericspod/Eidolon/) 
+   * [[Architecture]] -- overview of system design and technical info
    * [[Datatypes]] -- overview of mathematical datatypes, containers, etc.
    * [[Meshes]] -- mesh, topology, and field concepts overview
    * [[Element-Type-Definition]] -- mathematical definition of mesh element types
    * [[CHeartFormat]] -- file format used for really basic mesh loading
    * [[Catmull-Rom-Basis-Definition]] -- discussion of Catmull-Rom basis definition
  
- * [[Architecture]] -- overview of system design and technical info
-
  * Projects Information
 
   Much of the functionality in the framework is defined in projects. A project is created with its own directory where data is stored and the project's configuration is kept. Different projects are defined for specific functionality and will expose the UI elements to expose that functionality.
