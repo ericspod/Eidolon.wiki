@@ -17,7 +17,7 @@ This wiki will contain user interface information, tutorials, and technical info
    * [Doxygen Docs](https://codedocs.xyz/ericspod/Eidolon/) 
    * [[Architecture]] -- overview of system design and technical info
    * [[Datatypes]] -- overview of mathematical datatypes, containers, etc.
-   * [[ConsoleScript]] -- console and script programming interface
+   * [[Console-and-Script-Programming]] -- console and script programming interface
    * [[Meshes]] -- mesh, topology, and field concepts overview
    * [[Element-Type-Definition]] -- mathematical definition of mesh element types
    * [[CHeartFormat]] -- file format used for really basic mesh loading
