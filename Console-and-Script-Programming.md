@@ -16,3 +16,9 @@ If `NAME` is not a valid Python identifier it won't be usable as a variable alth
 
 Variables declared on the command line or declared in scripts persist from one script to the next.
 If multiple scripts are specified on the command line they are executed in the order they are given, so this permits on script to setup variables to be accessed in the next.  
+
+### Coding Behaviour
+
+Given these facilities, any coding task possible in the source of the platform can be done in scripts or in the console.
+Learning what is possible is best done by reading the Doxygen docs, wiki pages on the code, and the source code itself, but in short anything is possible through scripts or console.
+
