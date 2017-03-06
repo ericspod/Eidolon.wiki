@@ -17,7 +17,7 @@ If `NAME` is not a valid Python identifier it won't be usable as a variable alth
 Variables declared on the command line or declared in scripts persist from one script to the next.
 If multiple scripts are specified on the command line they are executed in the order they are given, so this permits arguments or scripts to setup variables to be accessed in subsequent scripts.  
 
-### Coding Behaviour
+### Coding Logic
 
 Given these facilities, any coding task possible in the source of the platform can be done in scripts or in the console.
 Learning what is possible is best done by reading the Doxygen docs, wiki pages on the code, and the source code itself, but in short anything is possible through scripts or console.
@@ -55,3 +55,4 @@ Datasets can be cloned as part of the process to create a copy of a scene object
 
 The object `oo` is a new scene object copied from the old which uses the same plugin. 
 Usually new scene objects can be created in this way, however plugins may require that objects are created through their interface. 
+Scripts in the test and tutorial directories give other examples of how to manipulate data in the console, since again anything that can be coded in a script file can be done through the console.
