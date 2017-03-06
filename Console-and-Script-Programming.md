@@ -15,10 +15,43 @@ The command line argument to use has the form `--var NAME,VALUE` which will inje
 If `NAME` is not a valid Python identifier it won't be usable as a variable although it will still appear in `locals()`. 
 
 Variables declared on the command line or declared in scripts persist from one script to the next.
-If multiple scripts are specified on the command line they are executed in the order they are given, so this permits on script to setup variables to be accessed in the next.  
+If multiple scripts are specified on the command line they are executed in the order they are given, so this permits arguments or scripts to setup variables to be accessed in subsequent scripts.  
 
 ### Coding Behaviour
 
 Given these facilities, any coding task possible in the source of the platform can be done in scripts or in the console.
 Learning what is possible is best done by reading the Doxygen docs, wiki pages on the code, and the source code itself, but in short anything is possible through scripts or console.
 
+Through the console it's easy to get started with programming Eidolon by exploring what objects are present and how to manipulate them. 
+For example, the `mgr` object can be used to query what scene objects are currently loaded:
+
+```
+>>> mgr.objs
+[MeshSceneObject<'Tri' @ 0x00007f07c10f0310>]
+```
+
+A scene object can be assigned to a local variable and its members queried:
+
+```
+>>> o=mgr.objs[0]
+>>> o.plugin
+<eidolon.ScenePlugin.MeshScenePlugin object at 0x7f08000d6c90>
+```
+
+The internal `PyDataSet` objects representing the timestep data for a mesh can be accessed:
+
+```
+>>> o.datasets
+[DataSet<TriDS,['triind'],['vals']>]
+```
+
+Datasets can be cloned as part of the process to create a copy of a scene object, which can then be used in the constructor for `MeshSceneObject`:
+
+```
+>>> ds=o.datasets[0].clone('testds')
+>>> oo=MeshSceneObject('tests',ds,o.plugin)
+>>> mgr.addSceneObject(oo)
+```
+
+The object `oo` is a new scene object copied from the old which uses the same plugin. 
+Usually new scene objects can be created in this way, however plugins may require that objects are created through their interface. 
