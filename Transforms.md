@@ -163,7 +163,8 @@ NIfTI file headers contain multiple ways to define transforms for backwards comp
 Usually however the needed transform components are stored in the following header components:
 
  * **qoffset_x**, **qoffset_y**, **qoffset_z** -- stores the transform values `-tx`, `-ty`, `tz` respectively
- * **quatern_b**, **quatern_c**, **quatern_d** -- stores the `b`, `c`, and `d` components of a normalized quaternion, form used by Eidolon is given by the expression `rotator(-c,b,math.sqrt(max(0,1.0-(b*b+c*c+d*d))),-d)*rotator(vec3.Z(),halfpi)`
+ * **quatern_b**, **quatern_c**, **quatern_d** -- stores the `b`, `c`, and `d` components of a normalized quaternion, form used by Eidolon is given by the expression 
+`rotator(-c,b,(1.0-(b*b+c*c+d*d))**0.5,-d)*rotator(vec3.Z(),halfpi)`
  * **pixdim** -- stores the values `qfac`, `px`, `py`, `pz`, such that `cx=px`, `cy=py`, and `cz=qfac*pz`
  *  **dim** -- stores first number of dimensions followed by dimensions, so values 1-3 would equate to `(dx,dy,dz)`
 
