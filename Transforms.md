@@ -162,10 +162,10 @@ Multiplying this matrix by the column vector ```[i j 0 1]```, where ```(i,j)``` 
 NIfTI file headers contain multiple ways to define transforms for backwards compatibility reasons. 
 Usually however the needed transform components are stored in the following header components:
 
- * `qoffset_x`, `qoffset_y`, `qoffset_z` -- stores the transform values `-tx`, `-ty`, `tz` respectively
- * `quatern_b`, `quatern_c`, `quatern_d` -- stores the `b`, `c`, and `d` components of a normalized quaternion, form used by Eidolon is given by the expression `rotator(-c,b,math.sqrt(max(0,1.0-(b*b+c*c+d*d))),-d)*rotator(vec3.Z(),halfpi)`
- * `pixdim` -- stores the values `qfac`, `px`, `py`, `pz`, such that `cx=px`, `cy=py`, and `cz=qfac*pz`
- *  `dim` -- stores first number of dimensions followed by dimensions, so values 1-3 would equate to `(dx,dy,dz)`
+ * **qoffset_x**, **qoffset_y**, **qoffset_z** -- stores the transform values `-tx`, `-ty`, `tz` respectively
+ * **quatern_b**, **quatern_c**, **quatern_d** -- stores the `b`, `c`, and `d` components of a normalized quaternion, form used by Eidolon is given by the expression `rotator(-c,b,math.sqrt(max(0,1.0-(b*b+c*c+d*d))),-d)*rotator(vec3.Z(),halfpi)`
+ * **pixdim** -- stores the values `qfac`, `px`, `py`, `pz`, such that `cx=px`, `cy=py`, and `cz=qfac*pz`
+ *  **dim** -- stores first number of dimensions followed by dimensions, so values 1-3 would equate to `(dx,dy,dz)`
 
 The field `xyzt_units` also stores which units the dimension and position values are in, as well as timing units. 
 Refer to the NIfTI header definition and `NiftiPlugin.py` for further explanation.
