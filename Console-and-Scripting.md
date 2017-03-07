@@ -14,8 +14,8 @@ Variables declared on the command line are also present in the environment.
 The command line argument to use has the form `--var NAME,VALUE` which will inject a variable `NAME` into the local variable dictionary with value `Value`.
 If `NAME` is not a valid Python identifier it won't be usable as a variable although it will still appear in `locals()`. 
 
-Variables declared on the command line or declared in scripts persist from one script to the next.
-If multiple scripts are specified on the command line they are executed in the order they are given, so this permits arguments or scripts to setup variables to be accessed in subsequent scripts.  
+Variables declared on the command line, in console, or in scripts persist into subsequently loaded scripts.
+If multiple scripts are specified on the command line they are executed in the order they are given, this permits arguments or scripts to setup variables to be accessed in subsequent scripts.  
 
 ### Coding Logic
 
