@@ -40,7 +40,7 @@ The affine transforms to consider are translation (moving points linearly in spa
 [    0      0 0 1]
 ```
 
-Since transform values for an image or mesh are usually defined to move the object in space without deforming its shape in any bizarre way, the expected transform given translation, scale, and rotational values would be
+Since transform values for an image or mesh are usually defined to move the object in space without distorting its shape, the expected transform given translation, scale, and rotational values would be
 ``` T(tx,ty,tz)*Ry(r)*Rz(y)*Rx(p)*S(sx,sy,sz) ```.
 
 This will scale the object first, rotate it, then translate it. Other orderings are possible but will have the effect of warping the object in a non-physiological way. This transform is also affine. 
@@ -156,3 +156,17 @@ An alternative matrix which relates pixel indices to world coordinates is define
 Multiplying this matrix by the column vector ```[i j 0 1]```, where ```(i,j)``` is an index in the image's pixel matrix, will result in a world space coordinate corresponding to the center of the pixel at that index.
 
 ## NIfTI
+
+[NIfTI Header Definition](https://nifti.nimh.nih.gov/pub/dist/src/niftilib/nifti1.h)
+
+NIfTI file headers contain multiple ways to define transforms for backwards compatibility reasons. 
+Usually however the needed transform components are stored in the following header components:
+
+ * `qoffset_x`, `qoffset_y`, `qoffset_z` -- stores the transform values `-tx`, `-ty`, `tz` respectively
+ * `quatern_b`, `quatern_c`, `quatern_d` -- stores the `b`, `c`, and `d` components of a normalized quaternion, form used by Eidolon is given by the expression `rotator(-c,b,math.sqrt(max(0,1.0-(b*b+c*c+d*d))),-d)*rotator(vec3.Z(),halfpi)`
+ * `pixdim` -- stores the values `qfac`, `px`, `py`, `pz`, such that `cx=px`, `cy=py`, and `cz=qfac*pz`
+ *  `dim` -- stores first number of dimensions followed by dimensions, so values 1-3 would equate to `(dx,dy,dz)`
+
+The field `xyzt_units` also stores which units the dimension and position values are in, as well as timing units. 
+Refer to the NIfTI header definition and `NiftiPlugin.py` for further explanation.
+
