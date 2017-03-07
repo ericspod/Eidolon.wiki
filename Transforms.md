@@ -168,5 +168,5 @@ Usually however the needed transform components are stored in the following head
  *  **dim** -- stores first number of dimensions followed by dimensions, so values 1-3 would equate to `(dx,dy,dz)`
 
 The field `xyzt_units` also stores which units the dimension and position values are in, as well as timing units. 
-Refer to the NIfTI header definition and `NiftiPlugin.py` for further explanation.
+Refer to the NIfTI header definition and _NiftiPlugin.py_ for further explanation.
 
