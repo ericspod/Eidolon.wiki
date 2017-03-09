@@ -156,5 +156,45 @@ The purpose of this type is to define efficient 2D matrices to store mesh and im
 Being accessible in both Python and C++ these matrices are primary means of transferring data in bulk between components implemented in these languages.
 
 An important concurrency feature is the ability to allocate the internal data array in shared memory so that multiple processes can access and modify the same matrix at once.
-This allows a concurrent algorithm to be executed on processes which accesses existing matrix data and fills in computed data on a common matrix in disjoint areas. Return values can be stored in shared matrices which eliminates the need to copy or serialize results when communicated back to the parent process.  
+This allows a concurrent algorithm to be executed on processes which access existing matrix data and fills in computed data on a common matrix in disjoint areas. Return values can be stored in shared matrices which eliminates the need to copy or serialize results when communicated back to the parent process.  
+The process of communicating shared matrices between processes is handled by the pickling features of the Cython wrappers defined for these types. 
+
+Creating an `IndexMatrix` of 2 rows 3 columns wide is done as such:
+
+```python
+>>> ind=IndexMatrix('test',2,3)
+```
+
+Adding and querying individual cells can be done with methods or by array indexing:
+
+```python
+>>> ind.setAt(22,0,0)
+>>> ind.getAt(0,0)
+22
+>>> ind[1,1]=33
+>>> ind[1,1]
+33
+```
+
+Whole rows can be modified and accessed through indexing:
+
+```python
+>>> ind[0]
+(22, 0, 0)
+>>> ind[0]=(22,22,22)
+>>> ind[0]
+(22, 22, 22)
+>>> ind[:]
+[(22, 22, 22), (0, 33, 0)]
+```
+
+Matrices can also be accessed through Numpy views:
+
+```python
+>>> np.asarray(ind)
+array([[22, 22, 22],
+       [ 0, 33,  0]], dtype=uint32)
+```
+
+This allows the use of Numpy operations to manipulate these matrix types, even those using shared memory. 
 
