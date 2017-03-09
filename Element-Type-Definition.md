@@ -75,3 +75,10 @@ nodes=Vec3Matrix('nodes',4)
 nodes[:]=(vec3(0,0,0),vec3(1,0,0),vec3(0.5,0,0.866),vec3(0.5,0,-0.866))
 ds=PyDataSet('TriDS',nodes,[inds])
 ```
+
+Finally a `MeshSceneObject` is created from this and added to the scene, representing a mesh of 2 triangles:
+
+```python
+obj=MeshSceneObject('Tri',ds)
+mgr.addSceneObject(obj)
+```
