@@ -169,6 +169,8 @@ Usually however the needed transform components are stored in the following head
  * **pixdim** -- stores the values `qfac`, `px`, `py`, `pz`, such that `cx=px`, `cy=py`, and `cz=qfac*pz`
  *  **dim** -- stores first number of dimensions followed by dimensions, so values 1-3 would equate to `(dx,dy,dz)`
 
+Note the sign of the `tx` and `ty` components of the additional rotation applied to the quaternion value, this is to account for the "NIfTI Space" coordinate system.
 The field `xyzt_units` also stores which units the dimension and position values are in, as well as timing units. 
 Refer to the NIfTI header definition and _NiftiPlugin.py_ for further explanation.
+Other reference information can be found in the NiBabel documentation: [Nifti Images](http://nipy.org/nibabel/nifti_images.html) and [Coordinate Systems](http://nipy.org/nibabel/coordinate_systems.html).
 
