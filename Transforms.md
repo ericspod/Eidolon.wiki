@@ -90,15 +90,15 @@ Similarly for a volume image the xi coordinate (0,0,0) maps to the minimal corne
 
 Almost all file formats contain the following spatial information necessary to define this transform:
 
- * **Position** ```(tx,ty,tz)``` -- this is the position in world coordinates where an image is defined to be placed at.
+ * **Position** ```(tx,ty,tz)``` -- Position in world coordinates where an image is defined to be placed at.
    This position may be the center of the image or one of its corners, converting between definitions is straight forward. 
    Eidolon defines the position as being the coordinate in world space of the image's minimal corner.
 
- * **Pixel/Voxel Size** ```(px,py,pz)``` -- this is the size of each image component, pixels in 2D images and voxels in 3D images, and is therefore a 2-vector or a 3-vector. 
+ * **Pixel/Voxel Size** ```(px,py,pz)``` -- Size of each image component, pixels in 2D images and voxels in 3D images, and is therefore a 2-vector or a 3-vector. 
 
- * **Image Dimension** ```(dx,dy,dz)``` -- this specifies the dimensions of the image itself, stated in terms of number of pixels/voxels in each dimensions.
+ * **Image Dimension** ```(dx,dy,dz)``` -- Dimensions of the image itself, stated in terms of number of pixels/voxels in each dimension.
 
- * **Rotation** ```(y,p,r)``` -- this specifies the rotation of the image quad/cube around an origin, which like position is the center of the image, a specific corner, or a specified origin. 
+ * **Rotation** ```(y,p,r)``` -- Rotation of the image quad/cube around an origin, which like position is the center of the image, a specific corner, or a specified origin. 
    A rotation of ```(0,0,0)``` is expected to represent an unrotated image aligned with the XY plane.
    Eidolon defines the origin of rotation as the minimal corner of the image.
 
