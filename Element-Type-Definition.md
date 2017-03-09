@@ -1,3 +1,6 @@
+This section describes the notion of element type which all meshes must use to describe geometry and basis. 
+Every topology is defined with the name of an element type, eg. **Tri1NL** for linear triangles, **Tet1NL** for tetrahedra, **Hex1NL** for hexahedra, etc.
+
 All meshes are composed of elements which are mathematically defined in terms of shape, basis functions, and order. An element's data is represented by nodes which equate to spatial positions in n-dimensional space or values in an n-dimensional field. Elements are therefore composed of discrete data points and their type definition describing how data is represented continuously.
 
 The simplest element is a 0-dimensional point representing data at a discrete location. This element has no shape nor dimension thus no interpolation scheme is necessary and its type definition is trivial.
@@ -27,3 +30,48 @@ The order of an element defines the order of the basis functions. This meaning v
 
 These three components together define the shape of an element, how many nodes if will have, the ordering of these nodes in xi space, and the basis functions and interpolation scheme. Eidolon internally creates these definitions as needed and names them in a standard way: `[Geom][Order][Basis]`. For example, a quadratic Nodal Lagrange tetrahedron definition is named `Tet2NL`. 
 
+The most commonly encountered element types are described here:
+
+ * **Line1NL** : Simple 1D line composed of a start and end node
+ * **Tri1NL** : Triangles defined by 3 vertices
+ * **Tet1NL** : Tetrahedron defined by 4 vertices
+ * **Tet2NL** : Tetrahedron defined by 4 vertices and 4 edge nodes
+ * **Hex1NL** : Hexahedron defined by 8 vertices
+ * **Hex2NL** : Hexahedron defined by 8 vertices and 19 median nodes
+
+## Python Implementation
+
+Eidolon defines element types in terms of routines which create instances of `ElemTypeDef`. 
+The enum object `BasisGenFuncs` associates a routine with the name of a basis function, eg. associates **NL** with the routine `nodalLagrangeType` which will return an object defining the Nodal Lagrange element type.
+The enum object `ElemType` uses this to create element type objects on demand for valid combinations of geometry, order, and basis functions. 
+
+For example, creating a linear triangle element type object then printing the xi coordinates of its nodes is done as follows:
+
+```python
+>>> et=ElemType.Tri1NL
+>>> print et.xis
+[(0.0, 0.0), (1.0, 0.0), (0.0, 1.0)]
+```
+
+Like all other enum objects, the name alone can be retrieved by adding an underscore to the member:
+
+```python
+>>> print ElemType._Tri1NL
+Tri1NL
+```
+
+This is used when constructing an index matrix storing the topology for a mesh:
+
+```python
+inds=IndexMatrix('triind',ElemType._Tri1NL,2,3)
+inds[0]=(0,1,2) # index list for triangle 1
+inds[1]=(0,3,1) # index list for triangle 2
+```
+
+A dataset containing the entire mesh can be constructed from the vertex and index matrices:
+
+```python
+nodes=Vec3Matrix('nodes',4)
+nodes[:]=(vec3(0,0,0),vec3(1,0,0),vec3(0.5,0,0.866),vec3(0.5,0,-0.866))
+ds=PyDataSet('TriDS',nodes,[inds])
+```
