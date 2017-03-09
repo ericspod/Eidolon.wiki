@@ -1,5 +1,5 @@
-This section describes the notion of element type which all meshes must use to describe geometry and basis. 
-Every topology is defined with the name of an element type, eg. **Tri1NL** for linear triangles, **Tet1NL** for tetrahedra, **Hex1NL** for hexahedra, etc.
+**This section describes the notion of element type which all meshes must use to describe geometry and basis. 
+Every topology is defined with the name of an element type, eg. *Tri1NL* for linear triangles, *Tet1NL* for tetrahedra, *Hex1NL* for hexahedra, etc.**
 
 All meshes are composed of elements which are mathematically defined in terms of shape, basis functions, and order. An element's data is represented by nodes which equate to spatial positions in n-dimensional space or values in an n-dimensional field. Elements are therefore composed of discrete data points and their type definition describing how data is represented continuously.
 
