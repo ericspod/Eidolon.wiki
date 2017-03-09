@@ -25,14 +25,14 @@ Learning what is possible is best done by reading the Doxygen docs, wiki pages o
 Through the console it's easy to get started with programming Eidolon by exploring what objects are present and how to manipulate them. 
 For example, the `mgr` object can be used to query what scene objects are currently loaded:
 
-```
+```python
 >>> mgr.objs
 [MeshSceneObject<'Tri' @ 0x00007f07c10f0310>]
 ```
 
 A scene object can be assigned to a local variable and its members queried:
 
-```
+```python
 >>> o=mgr.objs[0]
 >>> o.plugin
 <eidolon.ScenePlugin.MeshScenePlugin object at 0x7f08000d6c90>
@@ -40,14 +40,14 @@ A scene object can be assigned to a local variable and its members queried:
 
 The internal `PyDataSet` objects representing the timestep data for a mesh can be accessed:
 
-```
+```python
 >>> o.datasets
 [DataSet<TriDS,['triind'],['vals']>]
 ```
 
 Datasets can be cloned as part of the process to create a copy of a scene object, which can then be used in the constructor for `MeshSceneObject`:
 
-```
+```python
 >>> ds=o.datasets[0].clone('testds')
 >>> oo=MeshSceneObject('tests',ds,o.plugin)
 >>> mgr.addSceneObject(oo)
