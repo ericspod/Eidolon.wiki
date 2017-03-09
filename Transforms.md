@@ -113,7 +113,9 @@ The following is the list of tags by name needed to define a transform and the d
 
  * **ImagePositionPatient** ```(tx,ty,tz)``` -- stores a list of 3 numbers representing the 3-vector in world coordinates where the minimal corner of the image is positioned, default value is ```[0,0,0]```.
 
- * **ImageOrientationPatient** ```(rx,ry,rz,dx,dy,dz)```-- stores 2 3-vectors defining the column (right) and row (down) directions of the image, default value is ```[1,0,0,0,-1,0]```.
+ * **ImageOrientationPatient** ```(rx,ry,rz,dx,dy,dz)```-- stores 2 3-vectors defining the column (right) and row (down) directions of the image, default value is ```[1,0,0,0,-1,0]```. A rotator in Eidolon can be constructed from these components as such:
+
+  `rotator(vec3(rx,ry,rz).norm(),vec3(dx,dy,dz).norm(),vec3(1,0,0),vec3(0,-1,0))`
 
  * **Columns** and **Rows** ```(r,c)``` -- stores single numbers stating how many columns and rows of pixels the image data contains.
 
