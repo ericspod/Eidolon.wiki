@@ -1,4 +1,5 @@
-At runtime the instance of RenderAdapter is used as the bridge between the renderer and the UI widget (ie. PyQt QWidget) it renders into. The RenderAdapter and `getRenderAdapter()` declarations in RenderTypes.pxd are given here:
+Creating and interacting with the renderer involves instantiating a `RenderAdapter` object, followed by a `RenderScene` object and the subsequent objects it is a factory for. 
+At runtime the instance of `RenderAdapter` is used as the bridge between the renderer and the UI widget (ie. PyQt QWidget) it renders into. The `RenderAdapter` and `getRenderAdapter()` declarations in RenderTypes.pxd are given here:
 
 ```cython
 cdef cppclass RenderAdapter:
@@ -10,16 +11,40 @@ cdef cppclass RenderAdapter:
 RenderAdapter* getRenderAdapter(Config* config) except+
 ```
 
+The following steps outline the process for starting the renderer based on these interfaces.
+[RenderWidget](https://codedocs.xyz/ericspod/Eidolon/classeidolon_1_1VisualizerUI_1_1RenderWidget.html) implements this procedure so it's documentation and code is the best supplement to this description.
+
+#### Step 1
+
 When the widget is instantiated, `getRenderAdapter()` is called with a `Config` object provided which will be retained by the returned `RenderAdapter` object. 
 When the window is ready to be initialized a value identifying the window is stored in `Config` under the RenderParamGroup and name "parentWindowHandle" or "externalWindowHandle" depending on the platform:
 
- * **Windows:** parent window ID number in "parentWindowHandle"
- * **Linux:**   D:S:W in "parentWindowHandle" where D is the display number, S the screen number, and W the window ID number
- * **OSX:**     window ID number in "externalWindowHandle"
+ * **Windows**: parent window ID number in "parentWindowHandle"
+ * **Linux**:   D:S:W in "parentWindowHandle" where D is the display number, S the screen number, and W the window ID number
+ * **OSX**:     window ID number in "externalWindowHandle"
 
 Once this is done  `createWindow()` is called passing in the widget's current dimensions.
 This instantiates the renderer with the given window parameters and returns the ID number of the internal window object.
-Other parameters used by the renderer are:
+Other parameters used by the renderer are as follows which typically are specified in the **config.ini** file read at startup:
 
  * **logfile**: path of the logfile to write renderer output to
  * **vsync**: whether to use vsync or not, value is true or false
+ * **rendersystem**: states which render system to use, possible values are OpenGL (default), D3D9, D3D10, D3D11
+ * **rtt_preferred_mode**: defines a configuration for the OpenGL render system, possible values are FBO (default), PBuffer, Copy
+ * **plugins**: comma-separated list of shared object names stating which renderer plugins to load
+
+#### Step 2
+
+With the `RenderAdapter` object created and widget is ready to be made visible, the method `createWindow()` is called passing in the widget's dimensions and returning the ID number of the internal renderer window. 
+This binds the renderer to the widget through the window ID parameters, and initializes the rendering subsystem and plugins. 
+It is important this is done after the widget is ready (and after a XSync call on Linux) so that the renderer binds to a valid and ready widget.
+
+#### Step 3
+
+Having initialized the renderer, calling `getRenderScene()` will return a `RenderScene` object which will be the interface to the renderer and factory for renderer objects. 
+This must be called exactly once since it returns a new object each time.
+
+With these objects created the renderer is not ready to draw.
+Whenever the widget receives a redraw signal or whenever a redraw is otherwise required, calling `paint()` will cause the renderer to draw one frame using cameras drawing into the main window. 
+This must only be called by the main thread of the program, in Qt this is the message pump thread actuating all events and signals. 
+Whenever the widget resizes, `resize()` must be called passing in the new dimensions. 
