@@ -48,3 +48,13 @@ With these objects created the renderer is not ready to draw.
 Whenever the widget receives a redraw signal or whenever a redraw is otherwise required, calling `paint()` will cause the renderer to draw one frame using cameras drawing into the main window. 
 This must only be called by the main thread of the program, in Qt this is the message pump thread actuating all events and signals. 
 Whenever the widget resizes, `resize()` must be called passing in the new dimensions. 
+
+### RenderScene
+
+The purpose of the `RenderScene` object ([Doxygen docs](https://codedocs.xyz/ericspod/Eidolon/classRenderTypes_1_1RenderScene.html)) is to set renderer state settings and instantiate objects representing renderer concepts.
+All methods of this object must be called in the main thread to ensure thread-safety across all rendering subsystems. 
+
+The `create*()` methods are used to instantiate objects which represent concepts in the scene.
+Once these are created they are part of the scene and contribute in some way to what is renderer.
+The most important method is `createFigure()` which returns a `Figure` object, specifically which subtype is instantiated is determined by the renderer and the `type` argument.
+Having been created, the figure can then be loaded with mesh or other data and then be made visible, it will then be drawn when the renderer performs a draw operation and by default is visible in all cameras.
