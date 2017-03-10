@@ -4,13 +4,13 @@ Meshes are composed of 3 elements:
  * **Fields**: a series of RealMatrix objects representing stored field data, these can have any number of columns but each row is the data element for an element in a topology
 
 Meshes are either the data for scene objects or are the representation data derived from scene object meshes. 
-Typically mesh data is stored in a **PyDataSet** object which handles creating and organizing the three classes of data. 
-A PyDataSet has one matrix for nodes but can contain multiple matrices for indices or fields. 
+Typically mesh data is stored in a `PyDataSet` object which handles creating and organizing the three classes of data. 
+A `PyDataSet` has one matrix for nodes but can contain multiple matrices for indices or fields. 
 
 The index and field matrices define metadata tags which describe their intended use and relationships to one another. 
-The method `meta()` is used to query and set metadata values, either manually for individual matrices or for whole data sets by the PyDataSet object when it is constructed. 
-A PyDataSet also can have metadata tags which describe properties, eg. whether it was cloned from another object. 
-The **StdProps** enumeration lists the names of metadata tags in use by the framework.
+The method `meta()` is used to query and set metadata values, either manually for individual matrices or for whole data sets by the `PyDataSet` object when it is constructed. 
+A `PyDataSet` also can have metadata tags which describe properties, eg. whether it was cloned from another object. 
+The `StdProps` enumeration lists the names of metadata tags in use by the framework.
 
 ### Nodes
 
@@ -24,7 +24,7 @@ vecs[1]=vec3(1,0,0)
 vecs[2]=vec3(0.5,0,1)
 ```
 
-An easier way of doing the above is with the helper function **listToMatrix**:
+An easier way of doing the above is with the helper function `listToMatrix()`:
 
 ```python
 vecs=listToMatrix([vec3(0,0,0),vec3(1,0,0),vec3(0.5,0,1)],'vecs')
@@ -35,8 +35,8 @@ vecs=listToMatrix([vec3(0,0,0),vec3(1,0,0),vec3(0.5,0,1)],'vecs')
 Index matrices define the topology of meshes by indexing those values in the nodes or fields matrices that define each element. 
 Each row of an index matrix defines one element, each integer in that row indexes a value in another matrix that gives the data value for that control point of the element. 
 
-Indices which define topologies must also have a element type, which is the name of a member of **ElemType**.
-Each name in **ElemType** is keyed to an **ElemTypeDef** object which defines the basis function, geometry, and other properties for a geometric object. 
+Indices which define topologies must also have a element type, which is the name of a member of `ElemType`.
+Each name in `ElemType` is keyed to an `ElemTypeDef` object which defines the basis function, geometry, and other properties for a geometric object. 
 This information is necessary to know how to interpolate values within the topology.
 See [[Element-Type-Definition]] for in-depth discussion of the element type definition.
 
@@ -67,11 +67,11 @@ tri.meta(StdProps._isspatial,'True')
 ```
 
 This tag can also be set to `False` to make it explicit that a matrix is not a spatial topology, if no tag is set `meta()` returns an empty string which should be interpreted as an ambiguity or the equivalent to `False` depending on context. 
-The helper function **isSpatialIndex** checks this criteria. Typically this tag is set by the PyDataSet object when it is constructed. 
+The helper function `isSpatialIndex()` checks this criteria. Typically this tag is set by the `PyDataSet` object when it is constructed. 
 
 #### Index Ordering
 
-The ordering of index values for an element in a topology is significant since the ordering of the basis functions in an **ElemTypeDef** is fixed.
+The ordering of index values for an element in a topology is significant since the ordering of the basis functions in an `ElemTypeDef` is fixed.
 Eidolon orders elements for all types except lines based on the spatial ordering of xi coordinate values for the indices, with vertices first.
 For example, a **Tri2NL** element will have 6 indices, and a **Quad2NL** will have 9,  arranged topologically as such:
 
@@ -100,7 +100,7 @@ trif=listToMatrix([1.0,2.0,3.0],'trif')
 How a field relates to other data, and thus how it can be rendered, is a complex issue stored as metadata tags. 
 A field must be associate with an index matrix defined as its spatial topology, naming it in the `spatial` metadata value. 
 The field stores data for the object defined by the matrix, implying the field can be rendered as an augmentation of that topology's representation. 
-All fields must have this relationship, which by default when added to a PyDataSet object will be set to the first spatial matrix present if not already set.
+All fields must have this relationship, which by default when added to a `PyDataSet` object will be set to the first spatial matrix present if not already set.
 
 There are three different field types as well: 
  * **per-node** meaning each row corresponds 1-to-1 to each spatial node in the mesh
@@ -117,7 +117,7 @@ The metadata field `elemdata` should be set to `True` to indicate this is such a
 
 If a field is per-node then there is also no topology since there is no relation between values in this case. 
 A per-node field can be associated with any spatial topology so this doesn't need to be set in metadata fields, although the field `nodedata` should be set to `True`. 
-The function **isPerNodeField** checks whether a field fulfills the criteria for this type. 
+The function `isPerNodeField()` checks whether a field fulfils the criteria for this type. 
 The advantage of a per-node field is that multiple spatial topologies can use the same field simultaneously; the other two types can be used by only topology. 
 
 
@@ -131,9 +131,9 @@ obj=MeshSceneObject('Tri',ds)
 mgr.addSceneObject(obj)
 ```
 
-This constructs the PyDataSet object with the node and triangle matrices, then constructs the scene object with the data and adds it to the scene. The user can now interact with the object named "Tri". 
+This constructs the `PyDataSet` object with the node and triangle matrices, then constructs the scene object with the data and adds it to the scene. The user can now interact with the object named "Tri". 
 
-A PyDataSet object can also be constructed directly from Python data structures. Internally `listToMatrix` will be used to construct matrices from lists of values or lists of tuples of values. The following is an equivalent way to create `ds`:
+A `PyDataSet` object can also be constructed directly from Python data structures. Internally `listToMatrix()` will be used to construct matrices from lists of values or lists of tuples of values. The following is an equivalent way to create `ds`:
 
 ```python
 vecs=[vec3(0,0,0),vec3(1,0,0),vec3(0.5,0,1)]
@@ -144,7 +144,7 @@ ds=PyDataSet('TriDS',vecs,[tri],[trif])
 
 The `tri` value is an example of an index set tuple, giving the name, type, and list of tuple values, but omits the optional boolean value stating whether the index is a spatial topology or not. The `trif` value is an example of the field tuple, giving the name and data but omitting the names of the field's spatial and topology index sets.
 
-If the metadata tags for the input matrices are not set, by default the constructor for PyDataSet will attempt to assign sensible values, although this will cause confusion in more complex cases especially when fields are present. The metadata settings can be examined as such:
+If the metadata tags for the input matrices are not set, by default the constructor for `PyDataSet` will attempt to assign sensible values, although this will cause confusion in more complex cases especially when fields are present. The metadata settings can be examined as such:
 
 
     >>> print ds
@@ -173,7 +173,7 @@ rep=obj.createRepr(ReprType._volume)
 mgr.addSceneObjectRepr(rep)
 ```
 
-The material **Rainbow** can be used in conjunction with the data field to apply a coloration to this triangle:
+The material **Rainbow** can be used in conjunction with the data field to apply a colouration to this triangle:
 
 ```python
 rep.applyMaterial('Rainbow',field='trif')
