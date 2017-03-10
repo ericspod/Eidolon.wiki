@@ -59,7 +59,7 @@ Once these are created they are part of the scene and contribute in some way to 
 The most important method is `createFigure()` which returns a `Figure` object, specifically which subtype is instantiated is determined by the renderer and the `type` argument.
 Having been created, the figure can then be loaded with mesh or other data and then be made visible, it will then be drawn when the renderer performs a draw operation and by default is visible in all cameras.
 
-For example, the follow code can be executed in a script or in the console to create a figure representing a line box:
+For example, the follow code can be executed in a script or in the console to create a figure representing a line box, where `mgr.scene` is bound to the `RenderScene` object:
 
 ```python
 @mgr.callThreadSafe
