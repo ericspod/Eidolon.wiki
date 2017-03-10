@@ -16,6 +16,7 @@ This wiki will contain user interface information, tutorials, and technical info
  * API -- information on system design, interacting with code and data structures
    * [Doxygen Docs](https://codedocs.xyz/ericspod/Eidolon/) 
    * [[Architecture]] -- overview of system design and technical info
+   * [[Renderer]] -- technical information on the renderer
    * [[Datatypes]] -- overview of mathematical datatypes, containers, etc.
    * [[Console-and-Scripting]] -- console and script programming interface
    * [[Meshes]] -- mesh, topology, and field concepts overview
