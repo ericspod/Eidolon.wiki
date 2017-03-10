@@ -58,3 +58,18 @@ The `create*()` methods are used to instantiate objects which represent concepts
 Once these are created they are part of the scene and contribute in some way to what is renderer.
 The most important method is `createFigure()` which returns a `Figure` object, specifically which subtype is instantiated is determined by the renderer and the `type` argument.
 Having been created, the figure can then be loaded with mesh or other data and then be made visible, it will then be drawn when the renderer performs a draw operation and by default is visible in all cameras.
+
+For example, the follow code can be executed in a script or in the console to create a figure representing a line box:
+
+```python
+@mgr.callThreadSafe
+def fig():
+	nodes,inds=generateLineBox([vec3(-5),vec3(5)])
+	f=mgr.scene.createFigure('fig','Default',FT_LINELIST)
+	f.fillData(PyVertexBuffer(nodes),PyIndexBuffer(inds))
+	f.setVisible(True)
+	return f
+```
+
+This will execute the code to create the figure in the main thread and assign the results to the local variable `fig` (instead of that name being bound to the function).
+It's important that `fig` remain bound to the `Figure` instance, otherwise the garbage collector would remove the object which would consequently remove the figure from the scene.
