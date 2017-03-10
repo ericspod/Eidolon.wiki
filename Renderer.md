@@ -1,4 +1,4 @@
-Creating and interacting with the renderer involves instantiating a `RenderAdapter` object, followed by a `RenderScene` object and the subsequent objects it is a factory for. 
+Creating and interacting with the renderer involves instantiating a [`RenderAdapter`](https://codedocs.xyz/ericspod/Eidolon/classRenderTypes_1_1RenderAdapter.html) object, followed by a `RenderScene` object and the subsequent objects it is a factory for. 
 At runtime the instance of `RenderAdapter` is used as the bridge between the renderer and the UI widget (ie. PyQt QWidget) it renders into. The `RenderAdapter` and `getRenderAdapter()` declarations in RenderTypes.pxd are given here:
 
 ```cython
@@ -12,7 +12,7 @@ RenderAdapter* getRenderAdapter(Config* config) except+
 ```
 
 The following steps outline the process for starting the renderer based on these interfaces.
-[RenderWidget](https://codedocs.xyz/ericspod/Eidolon/classeidolon_1_1VisualizerUI_1_1RenderWidget.html) implements this procedure so it's documentation and code is the best supplement to this description.
+[`RenderWidget`](https://codedocs.xyz/ericspod/Eidolon/classeidolon_1_1VisualizerUI_1_1RenderWidget.html) implements this procedure so it's documentation and code is the best supplement to this description.
 
 #### Step 1
 
@@ -51,7 +51,7 @@ Whenever the widget resizes, `resize()` must be called passing in the new dimens
 
 ### RenderScene
 
-The purpose of the `RenderScene` object ([Doxygen docs](https://codedocs.xyz/ericspod/Eidolon/classRenderTypes_1_1RenderScene.html)) is to set renderer state settings and instantiate objects representing renderer concepts.
+The purpose of the [`RenderScene`](https://codedocs.xyz/ericspod/Eidolon/classRenderTypes_1_1RenderScene.html) object is to set renderer state settings and instantiate objects representing renderer concepts.
 All methods of this object must be called in the main thread to ensure thread-safety across all rendering subsystems. 
 
 The `create*()` methods are used to instantiate objects which represent concepts in the scene.
