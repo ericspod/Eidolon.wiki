@@ -89,9 +89,9 @@ In either configuration new images series are generated.
 
 ### Motion Tracking 
 
-[[motiontracking.png]]
+[[motiontracking1.png]]
 
-This drawer provides access to the motion tracking server and the routine for applying deformation fields derived from motion tracking to images and meshes. 
+This drawer provides access to the motion tracking operation and the routine for applying deformation fields derived from motion tracking to images and meshes. 
 
 * **Motion Tracking** allows a tracking job to be sent to the tracking server with these options:
   * **Tracked Image** is the subject to track
