@@ -93,7 +93,16 @@ In either configuration new images series are generated.
 
 This drawer provides access to the motion tracking operation and the routine for applying deformation fields derived from motion tracking to images and meshes. 
 
-* **Motion Tracking** allows a tracking job to be sent to the tracking server with these options:
+* **Non-rigid Registration Motion Tracking** uses MIRTK or the GPU implementation of IRTK's nreg tool.
+  * **Track Image** is the subject to track
+  * **Mask Image** is an option ROI definition which helps the tracking to identify what is moving
+  * **Tracking Name** is the name of the track operation applied to the directory where tracked data is stored
+  * **Param File** is the MIRTK parameter file used to set tracking values
+  * **GPU Nreg** when selected will use the GPU nreg implementation which is provided for Linux with CUDA only
+
+* **Apply Tracking to Object** accepts a static image or a mesh and applies the deformation fields acquired from a tracking operation. This will produce a new CINE series or a time-dependent mesh. The **2D/3D Object** is the input image or mesh, **Source Object** is the image series that was tracked, and **Track Data** is the directory name containing the tracking data one wishes to use. Click **Apply** to create a new image series saved as a NIfTI, or a new time-dependent mesh saved as CHeart data (for now).
+
+* **Motion Tracking (Legacy)** is the old way of tracking with IRK. It allows a tracking job to be sent to the tracking server with these options:
   * **Tracked Image** is the subject to track
   * **Mask Image** is an option ROI definition which helps the tracking to identify what is moving
   * **Directory Name** is the name you can provide for the directory created to store the tracking results
@@ -104,10 +113,6 @@ This drawer provides access to the motion tracking operation and the routine for
  When these parameters are provided and **Start Motion Tracking** is clicked, a job is sent to an exist tracking server or a new instance is spawned if not is running. This server is an independent program from the Visualizer which manages running instances of the tracking program. Closing the Visualizer will not close the server, so the user is free to queue up multiple tracking jobs from different projects. The results of the tracking are placed in a subdirectory of the project directory.
 
  Running jobs are listed below these options when **Check Job Status** is clicked. The list is populated by asking the running server for information, if it isn't running the list will state this. A job can be killed by selecting it in the list and clicking **Kill Job**. The subdirectories for failed or killed jobs will not be deleted. 
-
-* **GPU NReg Motion Tracking** should be the GPU implementation of IRTK's nreg but is not functional right now.
-
-* **Apply Tracking to Object** accepts a static image or a mesh and applies the deformation fields acquired from a tracking operation. This will produce a new CINE series or a time-dependent mesh. The **2D/3D Object** is the input image or mesh, **Source Object** is the image series that was tracked, and **Track Data** is the directory name containing the tracking data one wishes to use. Click **Apply** to create a new image series saved as a NIfTI, or a new time-dependent mesh saved as CHeart data (for now).
 
 ### Analysis 
 
