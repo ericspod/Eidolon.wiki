@@ -100,7 +100,7 @@ This drawer provides access to the motion tracking operation and the routine for
   * **Param File** is the MIRTK parameter file used to set tracking values
   * **GPU Nreg** when selected will use the GPU nreg implementation which is provided for Linux with CUDA only
 
-* **Apply Tracking to Object** accepts a static image or a mesh and applies the deformation fields acquired from a tracking operation. This will produce a new CINE series or a time-dependent mesh. The **2D/3D Object** is the input image or mesh, **Source Object** is the image series that was tracked, and **Track Data** is the directory name containing the tracking data one wishes to use. Click **Apply** to create a new image series saved as a NIfTI, or a new time-dependent mesh saved as CHeart data (for now).
+* **Apply Tracking to Object** accepts a static image or a mesh and applies the deformation fields acquired from a tracking operation. This will produce a new CINE series or a time-dependent mesh. The **Object** is the input image or mesh,  and **Track Data** is the directory name containing the tracking data one wishes to use. Click **Apply** to create a new image series saved as a NIfTI, or a new time-dependent mesh saved as the same format as the **Object** mesh.
 
 * **Motion Tracking (Legacy)** is the old way of tracking with IRK. It allows a tracking job to be sent to the tracking server with these options:
   * **Tracked Image** is the subject to track
