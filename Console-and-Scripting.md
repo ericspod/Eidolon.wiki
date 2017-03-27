@@ -10,6 +10,11 @@ Special variables are present in the environment of both console and scripts whi
  * **mgr**: refers to the `SceneManager` object for the running system
  * **win**: refers to the `VisualizerWindow` object providing the main GUI window
 
+A few special variables are present in loaded script files only:
+
+ * **scriptdir**: contains the path of the directory the script file was loaded from
+ * **task**: the current `Task` object in which the script is being executed
+
 Variables declared on the command line are also present in the environment. 
 The command line argument to use has the form `--var NAME,VALUE` which will inject a variable `NAME` into the local variable dictionary with value `Value`.
 If `NAME` is not a valid Python identifier it won't be usable as a variable although it will still appear in `locals()`. 
