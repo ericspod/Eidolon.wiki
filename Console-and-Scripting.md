@@ -9,6 +9,7 @@ Special variables are present in the environment of both console and scripts whi
 
  * **mgr**: refers to the `SceneManager` object for the running system
  * **win**: refers to the `VisualizerWindow` object providing the main GUI window
+ * Every loaded plugin is present as a variable with the name given by the plugin at init time. For example, the Nifti plugin is referred to by the variable **Nifti**. Every name for which the method [`mgr.getPlugin()`](https://codedocs.xyz/ericspod/Eidolon/classeidolon_1_1SceneManager_1_1SceneManager.html#acefbe86d6f01ab73fbb855aee6402d31) returns a plugin there will be a variable of the same name.
 
 A few special variables are present in loaded script files only:
 
