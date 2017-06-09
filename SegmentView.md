@@ -40,9 +40,9 @@ The UI elements of the **Object** box are as follows:
 The **Landmark Points** box is for choose cardiac left ventricle landmarks needed for meshing in the Image Align Project.
 Once an image you wish to place a landmark on is set to be the source, you can place a landmark on the current plane by pressing **Set Plane** and then dragging the point around to place it where you want.
 
- * **RV Anterior Attachment** should mark where the right ventricle meets the left on the anterior side, this is used to determine orientation around the left ventricle.
+ * **RV Anterior Attachment** should mark where the right ventricle meets the left on the anterior side, this is used to determine orientation around the left ventricle and the plane from which AHA regions are defined. The generated meshes will have elements assigned to AHA regions on the plane where this point is placed and below, anything above is placed in an ignored region.
  * **2 Chamber Long Axis Apex** should mark the very bottom of the apex of the left ventricle as seen in the 2 chamber image.
- * **3 Chamber Long Axis Apex** and **4 Chamber Long Axis Apex** are for the apex as seen in the 3 and 4 chamber views respectively.
+ * **3 Chamber Long Axis Apex** and **4 Chamber Long Axis Apex** are for the apex as seen in the 3 and 4 chamber views respectively. If no long axes images are present then place one of the three apex points on the short axis at the best guess location of the apex.
 
 ### Segmenting LV from Short Axis (Image Align Project)
 
