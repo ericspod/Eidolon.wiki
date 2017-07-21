@@ -126,13 +126,15 @@ The plugin defines a set of analysis algorithms which can be applied to motion m
 
  * **Torsion Analysis** measures the twisting of the LV through the cardiac cycle. A myocardial mesh should be selected in the **Mesh** box and it's AHA region field in the **AHA** box. The result is new fields for the mesh and a plot of twisting over time. 
 
- * **Squeeze Analysis** measures the amount of surface area reduction (squeeze) of a surface mesh over time. A surface mesh is specified in the **Mesh** box and its AHA field name in the **AHA Field** box. 
+ * **Squeeze Analysis** measures the amount of surface area reduction (squeeze) of a surface mesh over time. A surface mesh is specified in the **Mesh** box and its AHA field name in the **AHA Field** box. The result is a new field for the mesh and a plot of per-region squeeze over time.
 
- * **Strain Analysis (Meshwise)**
+ * **Strain Analysis (Meshwise)** calculates the strain the three principle directions for a myocardial mesh. A myocardial mesh should be selected in the **Mesh** box and it's AHA region field in the **AHA** box. The **Spacing** parameter defines how long the strain grid vectors are in the calculation. The result is a set of fields for the mesh and a set of plots for the different strain values over time.
 
- * **Strain Analysis (Gridwise)** 
+ * **Strain Analysis (Gridwise)** calculates strain in a grid aligned with a given object. The **ROI object** box names an image used to calculate an area to define a mesh for, **Track Data** names the tracking directory to extract deformation information from, and the **Grid Size** defines the number of hexahedral sections the mesh will have in each dimension. The result is a new mesh storing the deformed grid and strain values.
 
- * **Kinetic Energy Calculation**
+ * **Kinetic Energy Calculation** calculates the total kinetic energy from the three given phase images which correspond to kinetic energy in the three axes. The values are only calculated where they correspond with non-zero values in the mask. The result is a plot of energy over time and the calculate energy sum image.
+
+Most of these operations also fill in values into the report card object if this is present.
 
 ### Utilities 
 
