@@ -140,3 +140,24 @@ Most of these operations also fill in values into the report card object if this
 
 These are a series of image manipulation utilities. 
 
+ * **Create Isotropic Image Series** creates a new isotropic image series of the given voxel dimensions
+
+ * **Resample Image** creates a new image series with the same topology as the template with values from the source interpolated into it.
+
+ * **Extend Image** creates a new image series by extending the given one by the given number of voxels in each dimension.
+
+ * **Image Boundbox Crop** crops the given image series by the bounding box of the object selected in the **Boundbox** box. The box is expanded by the given margins before cropping the image.
+
+ * **Empty Space Crop** attempts to crop an image by removing the empty space (defined as the space filled with the image minimal value) to produce a cropped version of the original. 
+
+ * **Timestep Extraction** creates a new image series by selecting out the image data at the selected timestep.
+
+ * **Timestep Set** modifies an object's time scheme such that it starts at the given **Start Time** value and each step is separated by the **Timestep** value.
+
+ * **Timestep Manipulation** does a number of possible things to the given image. It can make the timesteps prospective (ie. add half the average difference between timesteps to each timestep), invert the order of the image, or add a constant amount to each timestep.
+
+ * **Reorder Multicycle Image** allows an image series to be reshuffled so that the timestep at **Start Time** becomes the first timestep and those timesteps before that time are placed at the end of the sequence. The time between steps is set as **Timestep** and is expected to be in milliseconds although that is only by convention.
+
+ * **Motion Crop (Experimental)** doesn't really work.
+
+ * **Create Grid Mesh (Experimental)** creates a grid mesh (a regular hexahedral grid) coinciding with the space of the given image and having the given number of hexes in each dimension.
