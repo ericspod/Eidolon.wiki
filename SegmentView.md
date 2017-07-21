@@ -44,7 +44,7 @@ Once an image you wish to place a landmark on is set to be the source, you can p
  * **2 Chamber Long Axis Apex** should mark the very bottom of the apex of the left ventricle as seen in the 2 chamber image.
  * **3 Chamber Long Axis Apex** and **4 Chamber Long Axis Apex** are for the apex as seen in the 3 and 4 chamber views respectively. If no long axes images are present then place one of the three apex points on the short axis at the best guess location of the apex.
 
-### Segmenting LV from Short Axis (Image Align Project)
+### Segmenting LV from Short Axis (CardiacMotion Project)
 
 An LV segmentation can be used to align the short axis through the **Short Axis Align** dialog. 
 The objective is to segment the first frame of the time-registered image (if a template image is being used) or first frame of the short axis itself (if a template is not used). 
