@@ -116,7 +116,23 @@ This drawer provides access to the motion tracking operation and the routine for
 
 ### Analysis 
 
-Work in Progress.
+The plugin defines a set of analysis algorithms which can be applied to motion meshes of the LV to extract bioindicators and calculate fields. The four mesh types (myocardial, cavity, epi-, and endo-cardial surface) are used in specific analysis routines which are invoked from the UI in the **Analysis** pane as summarized here:
+
+ * **AHA Average Displacement Analysis** calculates the movement of nodes of a mesh through its motion cycle and averages the values over the AHA regions as well as calculating per-node displacement fields. A myocardial mesh should be selected in the **Mesh** box and it's AHA region field in the **AHA** box. The result will be new fields for the mesh and a graph object plotting the per-region displacement over time.
+
+ * **AHA Thickness Analysis** calculates the wall thickness of a myocardial motion mesh. A myocardial mesh should be selected in the **Mesh** box and it's AHA region field in the **AHA** box. The result will be new fields for the mesh and a graph object plotting the per-region wall thickness over time.
+
+ * **Volume Analysis (SDI)** calculates the volume of each region of a cavity mesh and calculates the SDI index. This requires specifying a cavity mesh in the **Mesh** box, the field of the mesh dividing the volume into AHA-equivalent regions in the **Volume Field** box, and the heart rate of the subject in the **Heart Rate** box (which will be filled in if extracted from imported image data). The result is a plot of the per-region volumes over time.
+
+ * **Torsion Analysis** measures the twisting of the LV through the cardiac cycle. A myocardial mesh should be selected in the **Mesh** box and it's AHA region field in the **AHA** box. The result is new fields for the mesh and a plot of twisting over time. 
+
+ * **Squeeze Analysis** measures the amount of surface area reduction (squeeze) of a surface mesh over time. A surface mesh is specified in the **Mesh** box and its AHA field name in the **AHA Field** box. 
+
+ * **Strain Analysis (Meshwise)**
+
+ * **Strain Analysis (Gridwise)** 
+
+ * **Kinetic Energy Calculation**
 
 ### Utilities 
 
