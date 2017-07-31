@@ -80,4 +80,5 @@ When rotating or zooming the camera is moved in relation to the look-at point, w
    
 * 2D View:
   * **Left**/**Right** -- Move backwards or forwards through time if main image is time-dependent
+  * **Up**/**Down** -- Move up or down through the stack of a 3D image, hold **Shift** to move in increments of 10
    
