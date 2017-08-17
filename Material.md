@@ -24,7 +24,7 @@ This group box allows these parameters to be set for the material:
 
 ### Spectrum
 
-This is the spectrum control associated with this material. Documentation on this control can be found on the page [wiki:Docs/Spectrum Spectrum Control].
+This is the spectrum control associated with this material. Documentation on this control can be found on the page [Spectrum](https://github.com/ericspod/Eidolon/wiki/Spectrum).
 
 ### Set Spectrum
 
