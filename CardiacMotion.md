@@ -158,6 +158,6 @@ These are a series of image manipulation utilities.
 
  * **Reorder Multicycle Image** allows an image series to be reshuffled so that the timestep at **Start Time** becomes the first timestep and those timesteps before that time are placed at the end of the sequence. The time between steps is set as **Timestep** and is expected to be in milliseconds although that is only by convention.
 
- * **Motion Crop (Experimental)** doesn't really work.
+ * **Motion Crop (Experimental)** uses fourier transforms to measure some notion of movement in a time-dependent image series and determine an XY crop box from that. The **Filter Size** parameter is the size of the square areas the fourier image is averaged within, and the **Threshold** is the minimum value of averaged squares included in the crop box. In general a larger filter size will increase the margins around the moving component of an image, a higher threshold will exclude more of the less intense motion signal and so decrease the margins. 
 
  * **Create Grid Mesh (Experimental)** creates a grid mesh (a regular hexahedral grid) coinciding with the space of the given image and having the given number of hexes in each dimension.
