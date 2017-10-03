@@ -71,3 +71,31 @@ The process to do this is as follows:
  * Adjusting the image spectrum will help in segmenting by making boundaries more visible, especially with CT. With the segmentation dialog open click on the image series that it currently is viewing and adjust its spectrum as needed.
  * Turning texture filtering off in the image's properties dialog may help as well. 
  * Remember to save often. There's no undo/redo feature yet so if you, for example, delete a contour by accident, close the segmentation dialog and re-open it to reload what was saved to the scene object. 
+
+### File Format
+
+The segmentations are stored in a text file which conforms to the .ini file format for name/value pairs.
+Contours are represented as lists of points in 3D space which are used as the control points for a piecewise Catmull-Rom line. 
+There are a few required name/value pairs but others can be included to define other properties, however contours must always be named `contour_##` and be uniquely named.
+
+Required values:
+ * **name**: name of the segmentation
+ * **srcimage**: name of the image object the segmentation was defined for
+ * **type**: what type of structured is segmented, eg. "LV"
+ * **title**: window title
+ * **contour_##**: a defined contour line. This is stored as a pair containing the time the contour is defined at and a list of float triples, each triple representing a point in 3D space.
+
+Example file:
+```
+[DEFAULT]
+ch2Apex = (0.0, 0.0, 0.0)
+ch3Apex = (0.0, 0.0, 0.0)
+ch4Apex = (0.0, 0.0, 0.0)
+contour_01 = (0, [(74.84780713919383, -43.344159494829725, 43.0), (108.9387230937763, -74.39123693477623, 43.0), (75.76095960534914, -109.09091513568528, 43.0), (42.27881124792605, -75.00000256714058, 43.0)])
+contour_02 = (0, [(47.45332441205503, -75.30438683473452, 43.0), (75.1521877265248, -46.996756772404055, 43.0), (104.0685884124311, -75.00000256714058, 43.0), (76.0653401926801, -103.9163976812707, 43.0)])
+name = 'Segment'
+rvAttach = (0.0, 0.0, 0.0)
+srcimage = 'Sphere'
+title = 'Segment'
+type = 'LV'
+```
