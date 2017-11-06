@@ -13,10 +13,3 @@ The choice of image stack or image volume as the source affects the view's behav
  * ''Image Volume'': The image displayed will be the sliced plane through the volume as defined by the **Plane** combo box selection. This plane can be one of the fixed axis-aligned planes defined relative to the image volume, or by an existing slice plane object. If a fixed plane is selected, the **Slice** slider moves the viewing plane through the volume in the direction of that plane's normal. All secondary images/meshes will be viewed through this selected plane in 3D space. If an image stack is selected as a secondary the currently viewing plane must align perfectly with one the stack's planes otherwise nothing additional will be visible. 
 
 The images in the 2D view use the same material properties as those in the 3D, so changing their spectra or properties such as filtering will have the same effect in both views. The render order is intended to allow secondary images/meshes to be draw over the source image, however the ordering between secondaries is not defined so adjusting transparency may be necessary to compose these correctly.
-
-### Mouse Controls
- * Drag actions with these **mouse buttons** pressed:
-   * **Left** -- Translate view area lett/right or up/down
-   * **Right** -- Zoom in/out
- * **Middle Click** -- Reset view
- * **Scroll Wheel** -- Scroll through volume/slices
