@@ -76,9 +76,11 @@ When rotating or zooming the camera is moved in relation to the look-at point, w
   * **F2** -- Renames the selected objects or representations
 
 * Spectrum Control:
-   * **Delete** or **Backspace** -- Deletes selected control point
+  * **Delete** or **Backspace** -- Deletes selected control point
    
 * 2D View:
   * **Left**/**Right** -- Move backwards or forwards through time if main image is time-dependent
   * **Up**/**Down** -- Move up or down through the stack of a 3D image, hold **Shift** to move in increments of 10
+  * **Home**/**End** -- Move time to the start or end of the image's time range
+  * **PageUp**/**PageDown** -- Move to the top or bottom of the stack of a 3D image
    
