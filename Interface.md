@@ -75,6 +75,10 @@ When rotating or zooming the camera is moved in relation to the look-at point, w
   * **Delete** or **Backspace** -- Deletes selected objects or representations
   * **F2** -- Renames the selected objects or representations
 
+* Main 3D View:
+  * **Left**/**Right** -- Move backwards or forwards through time
+  * **Home**/**End** -- Move time to the start or end of time range
+
 * Spectrum Control:
   * **Delete** or **Backspace** -- Deletes selected control point
    
