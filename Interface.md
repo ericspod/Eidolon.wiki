@@ -75,14 +75,14 @@ When rotating or zooming the camera is moved in relation to the look-at point, w
   * **Delete** or **Backspace** -- Deletes selected objects or representations
   * **F2** -- Renames the selected objects or representations
 
-* Main 3D View:
+* 3D Render Window::
   * **Left**/**Right** -- Move backwards or forwards through time
   * **Home**/**End** -- Move time to the start or end of time range
 
 * Spectrum Control:
   * **Delete** or **Backspace** -- Deletes selected control point
    
-* 2D View:
+* 2D Render Window:
   * **Left**/**Right** -- Move backwards or forwards through time if main image is time-dependent
   * **Up**/**Down** -- Move up or down through the stack of a 3D image, hold **Shift** to move in increments of 10
   * **Home**/**End** -- Move time to the start or end of the image's time range
