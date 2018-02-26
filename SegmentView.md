@@ -12,15 +12,13 @@ For example, the short axis alignment process can use contours to automatically 
 Since a contour must exist on one plane, that is its control points must all be coplanar, it will almost always be necessary to select an **Image Stack** representation object as the **Source** image. 
 This ensures coplanar and parallel contours which are also evenly spaced apart.
 
-### Adding Contours
+### UI Controls
 
 The user creates contours by clicking **Add Contour**, then left-click dragging the mouse to create a path where the contour should be defined. When the mouse button is released control points along the defined line are chosen for the new contour. The points can then be adjusted manually to best fit the subject. Existing contours can be clicked to make them active and allow their control points to be adjusted. 
 
 The sequence of images below illustrates this process:
 
 [[drawcontour.png]]
-
-### UI Controls
 
 The UI elements of the **Contours** box are as follows:
 
@@ -46,18 +44,19 @@ Once an image you wish to place a landmark on is set to be the source, you can p
 
 ### Segmenting LV
 
-A Segmentation Object can be created through the **Create** menu in Eidolon's main window. This will create the new object in Eidolon and add it to a project if that's loaded. Once the object is created the **Source Image** must be chosen in its dialog, which of course requires image objects to be already loaded. Clicking **Show Segmentation View** will then bring up the segmentation dialog as shown above.
+A Segmentation Object can be created through the **Create** menu in Eidolon's main window. This will create the new object in Eidolon and add it to a project if one is loaded. To segment the left ventricle in a way suitable for creating meshes with correct AHA regions, follow these steps:
 
-To segment the left ventricle in a way suitable for creating meshes with correct AHA regions, follow these steps:
-
- 1. Right-click on the segmentation object and select **Show Segmentation View** or click on the button with that label in the object's property dialog.
- 2. Scroll through the image slices in the view until reaching the first frame which clearly shows a ring of LV myocardium and blood pool. 
- 3. Draw contours around the inner and outer surfaces of the myocardium on this slice and every slice below it so long as an identifiable ring of tissue and blood pool can be seen. 
- 4. The last frame where tissue is visible at all will be the apex or near to it, there will be no pool visible here and so no contours should be drawn here. 
- 5. Click **Save** at regular intervals to avoid losing your work.
- 6. Place the **RV Anterior Attachment** landmark in the correct position using an image near the top of the left ventricle showing the right ventricle attachment clearly.
- 7. If you have 2/3/4 long axis chamber views, load these, set one to be the source image, place the landmark point at the correct position, and repeat for the others. If you don't have long axis images, you will have to guess where the apex should be in the short axis image and set once of the points there. The generated mesh will take an average of the non-zero points as the position for the apex, so you may want to place a second point below the first so that the average is between slices.
- 8. In the segmentation object's dialog you can choose to create meshes or mask images. Selecting **Hemisphere Mesh** in the **Generate Mesh** section then clicking **Generate** will create an LV mesh with assigned AHA regions.
+ 1. Load the image you want to segment, if this is short axis load the long axis images as well if you have them.
+ 2. Create the segmentation object through the **Create** menu.
+ 3. Set the image you want to segment as the **Source Image**.
+ 4. Right-click on the segmentation object and select **Show Segmentation View** or click on the button with that label in the object's property dialog.
+ 5. Scroll through the image slices in the view until reaching the first frame which clearly shows a ring of LV myocardium and blood pool. 
+ 6. Draw contours around the inner and outer surfaces of the myocardium on this slice and every slice below it so long as an identifiable ring of tissue and blood pool can be seen. 
+ 7. The last frame where tissue is visible at all will be the apex or near to it, there will be no pool visible here and so no contours should be drawn here. 
+ 8. Click **Save** at regular intervals to avoid losing your work.
+ 9. Place the **RV Anterior Attachment** landmark in the correct position using an image near the top of the left ventricle showing the right ventricle attachment clearly.
+ 10. If you have 2/3/4 long axis chamber views, load these, set one to be the source image, place the landmark point at the correct position, and repeat for the others. If you don't have long axis images, you will have to guess where the apex should be in the short axis image and set once of the points there. The generated mesh will take an average of the non-zero points as the position for the apex, so you may want to place a second point below the first so that the average is between slices.
+ 11. In the segmentation object's dialog you can choose to create meshes or mask images. Selecting **Hemisphere Mesh** in the **Generate Mesh** section then clicking **Generate** will create an LV mesh with assigned AHA regions.
 
 ### Notes 
 
