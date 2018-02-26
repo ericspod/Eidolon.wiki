@@ -64,11 +64,11 @@ This drawer provides the functions for aligning a short axis CINE series and rig
  The short axis must now be segmented. This is done internally using Eidolon's segmentation module as described at [SegmentView](https://github.com/ericspod/Eidolon/wiki/SegmentView):
 
   1. Click **Create Segmentation Object** which will create the object associated with the short axis image. 
-  2. Open this object's segmentation dialog and define contours for the inner and outer surfaces of the left ventricle below the valve planes. Make sure you're the time slider is set to the beginning of the time frame so that you're segmenting the first frame of the short axis.
+  2. Open this object's segmentation dialog and define contours for the inner and outer surfaces of the left ventricle below the valve planes, and place landmarks. Make sure the time slider is set to the beginning of the time frame so that you're segmenting the first frame of the short axis.
   3. Click **Save** at regular intervals so your work isn't lost.
   4. Select the segmentation object in the **Segmentation** list.
 
- Once your segmentation is defined in either way, click **Align Image Stack** to perform the alignment procedure. This will produce two image series and a segmentation object:
+ Once your segmentation is defined, click **Align Image Stack** to perform the alignment procedure. This will produce two image series and a segmentation object:
 
   * Aligned short stack. The individual image planes of this series will have been moved around to correct for movement, and is then aligned to the template image if this was provided. This series has the full set of timesteps as present in the original, and not just those in the time-registered image.
 
