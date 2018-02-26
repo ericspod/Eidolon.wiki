@@ -59,12 +59,18 @@ To segment the left ventricle in a way suitable for creating meshes with correct
  7. If you have 2/3/4 long axis chamber views, load these, set one to be the source image, place the landmark point at the correct position, and repeat for the others. If you don't have long axis images, you will have to guess where the apex should be in the short axis image and set once of the points there. The generated mesh will take an average of the non-zero points as the position for the apex, so you may want to place a second point below the first so that the average is between slices.
  8. In the segmentation object's dialog you can choose to create meshes or mask images. Selecting **Hemisphere Mesh** in the **Generate Mesh** section then clicking **Generate** will create an LV mesh with assigned AHA regions.
 
+### Notes 
+
+ * Adjusting the image spectrum will help in segmenting by making boundaries more visible, especially with CT. With the segmentation dialog open click on the image series that it currently is viewing and adjust its spectrum as needed.
+ * Turning texture filtering off in the image's properties dialog may help as well. 
+ * Remember to save often. There's no undo/redo feature yet so if you, for example, delete a contour by accident, close the segmentation dialog and re-open it to reload what was saved to the scene object. 
+
 ### Segmenting LV from Short Axis (CardiacMotion Project)
 
 An LV segmentation can be used to align the short axis through the **Short Axis Align** dialog. 
 The objective is to segment the first frame of the time-registered image (if a template image is being used) or first frame of the short axis itself (if a template is not used). 
 This segmentation is then used to generate a mask image which the alignment procedure requires. 
-All segmentation should be done at diastole which should be the first image in short axis series.
+All segmentations should be done at diastole which should be the first image in short axis series.
 
 The process to do this is as follows:
 
@@ -80,12 +86,6 @@ The process to do this is as follows:
  10. Place the **RV Anterior Attachment** landmark in the correct position using an image near the top of the left ventricle showing the right ventricle attachment clearly.
  11. If you have 2/3/4 chamber views, load these, set one to be the source image, place the landmark point at the correct position, and repeat for the others.
  12. Once the segmentation is done, click **Save** again then select the segmentation object in the **Segmentation** field of the **Short Axis Align** dialog, then click **Align Image Stack**.
-
-### Notes 
-
- * Adjusting the image spectrum will help in segmenting by making boundaries more visible, especially with CT. With the segmentation dialog open click on the image series that it currently is viewing and adjust its spectrum as needed.
- * Turning texture filtering off in the image's properties dialog may help as well. 
- * Remember to save often. There's no undo/redo feature yet so if you, for example, delete a contour by accident, close the segmentation dialog and re-open it to reload what was saved to the scene object. 
 
 ### File Format
 
