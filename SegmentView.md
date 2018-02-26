@@ -29,20 +29,35 @@ The UI elements of the **Contours** box are as follows:
  * **Set Plane**: This moves the currently selected contour to the currently viewed plane and ensures its control points are all on that plane. 
  * **Set Timestep**: This sets the timestep of the currently selected contour to be the current timestep. Each contour is associated with the time it was created for, thus one image series might have multiple contour definitions for the same geometry but at differing times.
  * **# Ctrls**: This sets the number of control points for all the contours, which must always have the same number. Changing this value will cause existing contours to have their control points replaced by those re-interpolated at uniform intervals along the contour line, this will almost certainly affect shape so this should be treated cautiously. The default value of 16 was found to be sufficient for most tasks.
- * **Clone**: Makes a copy of the currently selected contour and projects it to the current plane. 
- * **Del**: Deletes the currently selected contour.
+ * **Clone** (icon with 2 boxes): Makes a copy of the currently selected contour and projects it to the current plane. 
+ * **Del** (trashcan icon): Deletes the currently selected contour.
 
 The UI elements of the **Object** box are as follows:
 
  * **Show Contours**: Check this box to show the contour lines in the 3D view.
  * **Save**: Saves the current contour information to the segmentation object's file. 
  
-The **Landmark Points** box is for choose cardiac left ventricle landmarks needed for meshing in the Image Align Project.
+The **Landmark Points** box is for choosing cardiac left ventricle landmarks needed for meshing.
 Once an image you wish to place a landmark on is set to be the source, you can place a landmark on the current plane by pressing **Set Plane** and then dragging the point around to place it where you want.
 
  * **RV Anterior Attachment** should mark where the right ventricle meets the left on the anterior side, this is used to determine orientation around the left ventricle and the plane from which AHA regions are defined. The generated meshes will have elements assigned to AHA regions on the plane where this point is placed and below, anything above is placed in an ignored region.
  * **2 Chamber Long Axis Apex** should mark the very bottom of the apex of the left ventricle as seen in the 2 chamber image.
  * **3 Chamber Long Axis Apex** and **4 Chamber Long Axis Apex** are for the apex as seen in the 3 and 4 chamber views respectively. If no long axes images are present then place one of the three apex points on the short axis at the best guess location of the apex.
+
+### Segmenting LV
+
+A Segmentation Object can be created through the **Create** menu in Eidolon's main window. This will create the new object in Eidolon and add it to a project if that's loaded. Once the object is created the **Source Image** must be chosen in its dialog, which of course requires image objects to be already loaded. Clicking **Show Segmentation View** will then bring up the segmentation dialog as shown above.
+
+To segment the left ventricle in a way suitable for creating meshes with correct AHA regions, follow these steps:
+
+ 1. Right-click on the segmentation object and select **Show Segmentation View** or click on the button with that label in the object's property dialog.
+ 2. Scroll through the image slices in the view until reaching the first frame which clearly shows a ring of LV myocardium and blood pool. 
+ 3. Draw contours around the inner and outer surfaces of the myocardium on this slice and every slice below it so long as an identifiable ring of tissue and blood pool can be seen. 
+ 4. The last frame where tissue is visible at all will be the apex or near to it, there will be no pool visible here and so no contours should be drawn here. 
+ 5. Click **Save** at regular intervals to avoid losing your work.
+ 6. Place the **RV Anterior Attachment** landmark in the correct position using an image near the top of the left ventricle showing the right ventricle attachment clearly.
+ 7. If you have 2/3/4 long axis chamber views, load these, set one to be the source image, place the landmark point at the correct position, and repeat for the others. If you don't have long axis images, you will have to guess where the apex should be in the short axis image and set once of the points there. The generated mesh will take an average of the non-zero points as the position for the apex, so you may want to place a second point below the first so that the average is between slices.
+ 8. In the segmentation object's dialog you can choose to create meshes or mask images. Selecting **Hemisphere Mesh** in the **Generate Mesh** section then clicking **Generate** will create an LV mesh with assigned AHA regions.
 
 ### Segmenting LV from Short Axis (CardiacMotion Project)
 
