@@ -102,7 +102,7 @@ This drawer provides access to the motion tracking operation and the routine for
 
 * **Apply Tracking to Object** accepts a static image or a mesh and applies the deformation fields acquired from a tracking operation. This will produce a new CINE series or a time-dependent mesh. The **Object** is the input image or mesh,  and **Track Data** is the directory name containing the tracking data one wishes to use. Click **Apply** to create a new image series saved as a NIfTI, or a new time-dependent mesh saved as the same format as the **Object** mesh.
 
-* **Motion Tracking (Legacy)** is the old way of tracking with IRK. It allows a tracking job to be sent to the tracking server with these options:
+* **Motion Tracking (Legacy)** is the old way of tracking with IRTK. It allows a tracking job to be sent to the tracking server with these options:
   * **Tracked Image** is the subject to track
   * **Mask Image** is an option ROI definition which helps the tracking to identify what is moving
   * **Directory Name** is the name you can provide for the directory created to store the tracking results
